@@ -113,3 +113,31 @@ The [expanded assessment](../src/netrag/assessment.py) resolves labels against e
 installation, uses the same ranker as the workflow, checks one unknown IP separately
 and rejects a mid-run publication change. The score measures evidence coverage.
 It does not grade the generated prose. See [the course report](WEEK2-REPORT.md).
+
+## Phase 9 — Handoff and course materials
+
+The [overview](01-project-overview.md) leads into setup, the data model, graph
+and vector walkthroughs, synchronization, troubleshooting and evaluation.
+The [code guide](code-guide/README.md) identifies where each operation runs.
+Use the [catalog](09-demo-scenarios.md) for the expected outcome of every prompt
+and the [script](course-submission/demo-script.md) for a short recording.
+The original baseline measurements are retained alongside the expanded reports.
+
+## Phase 10 — Release checks
+
+The final builds passed React type checking, Go and Rust build tests, 30 Python
+cases, local HTTP and isolated database recovery. The first-run test applied
+all migrations in a disposable PostgreSQL container. Two seed runs produced
+the same 34 blocks, nine commits and nine events. Headless Chromium verified
+the original workbench and the native dashboard, mobile width, dark theme,
+graph navigation and the scenario selector. A live HTTPS answer included
+the two teams and the documented path. A separate ownership answer cited
+the owner and site and was verified in Langfuse.
+
+Reconciliation preserved version 6 on the hosted demo. Rebuild published
+version 7 with the same content and zero new embeddings. The cloud and local
+reports refer to the same revision. Release checks include Markdown links,
+tracked files and history for sensitive values, the independent original
+checkout and private visibility before sending code. The intended release
+target is [the private repository](https://github.com/Nikhil-Burugu/netledger-rag).
+The project uses synthetic data and remains a single-user localhost demo.

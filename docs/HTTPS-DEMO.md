@@ -42,7 +42,8 @@ specific device. The next operation searches the snapshot for this new
 question, without carrying over the earlier endpoints.
 
 Select **Generate explanation**. Open **What retrieval added** and **Retrieved guidance**.
-The following IDs were observed during the hosted verification. Future rankings may vary.
+The following rankings came from the original 25-node course fixture. They
+illustrate the method. Use the live comparison below for the expanded dataset.
 
 | Method | Ranked IDs | Relevant evidence |
 |---|---|---|
@@ -59,11 +60,25 @@ the model through OpenRouter. LangGraph runs retrieval and generation. Langfuse
 records the instrumented workflow when enabled. The citation check verifies
 that cited IDs exist within the selected evidence.
 
-## 3. Explain the result like a network engineer
+## 3. Compare the synchronized demo
+
+With 127 nodes, the same firewall question returned fw, policy, gw, inc-billing
+and vnet in the combined five. Pinecone also retrieved route in fourth place.
+Fusion left route outside the answer context. INC-7014 describes a previous
+return-route issue. It can suggest a check, but cannot establish today's cause.
+Use the first question to bring both runbooks back into the direct evidence.
+
+For a clearer example of retrieval adding a fact, select **Surveillance**.
+The request asks which network supports surveillance cameras. Inspect returned
+zero direct records. Mistral and Pinecone ranked the Branch North CCTV block
+first. OpenRouter cited the allocation and identified 172.24.10.0/24, VLAN 210
+and Physical Security. Select **Camera owner** to verify the answer by IP.
+The graph search also found the block through overlapping words.
+
+## 4. Explain the result like a network engineer
 
 > The diagram tells me which devices are on the intended path. The second
-> question retrieved an extra routing procedure that I would have missed if
-> I had only searched for the firewall. I would first confirm the effective
+> question retrieves a past incident that suggests checking the return route. I would first confirm the effective
 > route in the source VRF and check the return path. I would then correlate
 > the failing connection with the firewall policy and TCP 443 flow logs.
 > I still need current evidence before assigning a root cause.
@@ -75,9 +90,9 @@ use current route and flow evidence for the relevant endpoints and timestamp.
 
 ## Boundaries
 
-The IPAM and Intelligence views share the Week 2 NetLedger shell. The new
-PostgreSQL volume and the separately seeded graph have matching demo
-endpoints. Edits in Blocks do not automatically update the graph. No data
+The IPAM and Intelligence views share the Week 2 NetLedger shell. Committed
+edits in Blocks update the graph and search index asynchronously. Check the
+Synchronization tab before repeating an investigation. No data
 from the original NetLedger installation is accessed. The two examples here
 are a qualitative demonstration, separate from the ten scored questions in
 the [project report](WEEK2-REPORT.md).

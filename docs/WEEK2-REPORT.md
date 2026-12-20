@@ -11,7 +11,33 @@ about ownership, allocation discrepancies and recorded changes.
 The service runs in an independent repository. The original NetLedger project
 and corporate networks are outside this demonstration.
 
-## Dataset and experiment
+## Synchronized IPAM extension
+
+I added one-way synchronization to the independent Week 2 copy. Each IPAM
+commit creates an outbox event in the same PostgreSQL transaction. The worker
+stages Neo4j relationships and Mistral embeddings in Pinecone, verifies them
+and publishes one version. An engineer can inspect current IPAM fields,
+documented relationships and historical changes from the same native tab.
+The [phase log](PHASES.md) records design choices, defects and recovery tests.
+
+The expanded installation has 34 active blocks. After exercising creation,
+reparenting, ownership transfer and deletion it retained 127 nodes, 145 links
+and 127 verified vectors. Historical evidence accounts for the difference
+from a fresh installation. On 20 additional labeled questions the hosted
+graph, vector and combined methods achieved 80.83%, 69.17% and 98.33% mean
+recall at five respectively. One further question about an unknown address
+correctly returned no allocation. The [expanded results](13-evaluation.md)
+explain the missed top-five destination and the complete context available
+to the answer step. This is a second experiment on different questions.
+
+The clearest demonstration of retrieval was the surveillance question.
+The direct inspection contained no records. Semantic search ranked the
+Branch North CCTV record first, and the graph search ranked it third.
+The generated response identified the /24 and VLAN. The original HTTPS
+example had 13 direct records before ranking and required no extra evidence.
+The [recording script](course-submission/demo-script.md) shows both patterns.
+
+## Original dataset and experiment
 
 The [synthetic fixture](../data/hybrid_demo.json) represents Branch North and
 an Azure application network. It has 25 nodes and 25 links, including two
@@ -105,5 +131,4 @@ retrieval on two phrasings. The original NetLedger installation is independent.
 | 3:05–3:45 | Ask about 192.0.2.1 and show the missing-evidence response. Explain the citation fix and AI coding assistance. |
 | 3:45–4:40 | Compare the site, path and runbook questions in this report. State the limits of the sample. |
 
-This is a draft for the required course document. No recording, publishing or
-form submission has been performed.
+This is a draft for the required course document. The private code repository is separate from the course submission. No recording or course form has been submitted.
