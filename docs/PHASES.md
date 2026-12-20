@@ -34,3 +34,14 @@ An installation UUID scopes two slots per profile. Neo4j receives a diff against
 the inactive slot. Updates replace properties, including removal of obsolete fields.
 Edges are compared separately. Only matching slot nodes and links are eligible
 for deletion. A full read-back must match the expected graph digest.
+
+## Phase 4 — Searchable content and vector updates
+
+The worker fingerprints the embedding model plus each name and description.
+It compares Pinecone digest metadata against the expected manifest and requests
+only uncached text from Mistral. Each new slot needs an initial fill. Subsequent
+writes reuse vectors for unchanged content, including when switching slots.
+The manifest records attempted IDs before writes so a crash cannot lose track of
+a partially written batch. Deletes target [explicit IDs in the staging namespace](https://docs.pinecone.io/reference/api/2026-04/data-plane/delete).
+Read-back checks IDs and digests, with a bounded wait for index propagation.
+The local profile uses Neo4j lexical embeddings and sends no records to providers.
