@@ -1,6 +1,6 @@
 # Three CCTV investigations in NetLedger Intelligence
 
-[Illustrated walkthrough](walkthrough.md) · [Editable report](NetLedger-CCTV-project.docx) · [Watch or download the demo](NetLedger-CCTV-demo.mp4) · [Download timed captions](NetLedger-CCTV-demo.srt)
+[Illustrated walkthrough](walkthrough.md) · [PDF report](NetLedger-CCTV-project.pdf) · [Editable report for Google Docs](NetLedger-CCTV-project.docx) · [Watch or download the demo](NetLedger-CCTV-demo.mp4) · [Download timed captions](NetLedger-CCTV-demo.srt)
 
 The recording runs 3 minutes 53 seconds. It shows the synthetic Week 2 application in Chromium. The narration is synthetic. The screen capture is edited for pacing, with extra reading time on key records. The closing chart uses the [ten-question comparison](https://github.com/Nikhil-Burugu/netledger-rag/blob/main/reports/week2-semantic.json).
 
