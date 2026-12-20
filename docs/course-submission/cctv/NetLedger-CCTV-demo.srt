@@ -1,0 +1,175 @@
+1
+00:00:00,550 --> 00:00:03,561
+A camera has stopped responding. Who owns its network?
+
+2
+00:00:03,741 --> 00:00:09,573
+I built NetLedger Intelligence to help engineers investigate that
+question using synthetic network records.
+
+3
+00:00:10,543 --> 00:00:14,158
+I start with the camera's IP address and click Inspect records.
+
+4
+00:00:14,338 --> 00:00:21,215
+Rust checks which networks contain it. Python chooses the most
+specific one and finds Physical Security at Branch North.
+
+5
+00:00:22,185 --> 00:00:24,592
+Here is the same address in the knowledge graph.
+
+6
+00:00:24,772 --> 00:00:32,183
+Follow the links from the subnet to its gateway, VLAN, site and owner.
+These relationships come from the verified Neo4j graph.
+
+7
+00:00:33,153 --> 00:00:38,288
+Why was the subnet created? Commit four records a camera deployment
+for the office expansion.
+
+8
+00:00:38,468 --> 00:00:42,211
+We already have the answer. This lookup needs no language model.
+
+9
+00:00:43,181 --> 00:00:47,945
+Now imagine the ticket says only surveillance cameras. Which network supports them?
+
+10
+00:00:48,125 --> 00:00:52,842
+Without an address or a recognized name, direct inspection returns no match.
+
+11
+00:00:53,812 --> 00:01:00,109
+Generate explanation starts a LangGraph workflow. Mistral turns the
+question into a list of numbers called an embedding.
+
+12
+00:01:00,289 --> 00:01:06,551
+Pinecone compares that embedding with the stored records. The
+answer identifies Branch North and VLAN 210.
+
+13
+00:01:07,521 --> 00:01:12,296
+Look at block-29. The graph search ranks it third. Pinecone ranks it first.
+
+14
+00:01:12,476 --> 00:01:17,147
+The combined search puts it first, even though the engineer never
+supplied an address.
+
+15
+00:01:18,117 --> 00:01:22,974
+LangChain sends selected evidence through OpenRouter. Langfuse traces the run.
+
+16
+00:01:23,154 --> 00:01:29,172
+The app checks the citation IDs. Opening the source lets us verify
+the answer against the actual record.
+
+17
+00:01:30,142 --> 00:01:36,473
+Next, we need cameras at the Branch South loading docks. Watch the
+address ending in 11.45.
+
+18
+00:01:36,653 --> 00:01:40,593
+Only the broader parent network covers it. Its owner and site are missing.
+
+19
+00:01:41,563 --> 00:01:46,420
+Let's fix that in the IP address inventory. This is the separate course installation.
+
+20
+00:01:47,390 --> 00:01:53,872
+I add a new /24 for Branch South. I set the owner to Physical
+Security and mark the network as used.
+
+21
+00:01:55,190 --> 00:01:57,980
+I choose VLAN 211 and enter the gateway.
+
+22
+00:01:58,160 --> 00:02:04,341
+The description mentions the warehouse and loading docks. Those
+words will help another engineer find this allocation.
+
+23
+00:02:05,311 --> 00:02:10,760
+The new block is still pending. I review the prefix and record the
+change ticket and the reason for the work.
+
+24
+00:02:13,311 --> 00:02:18,435
+Go saves the allocation and a synchronization event in the same
+PostgreSQL transaction.
+
+25
+00:02:19,405 --> 00:02:23,844
+The Python worker updates an inactive copy of the graph and checks the relationships.
+
+26
+00:02:24,024 --> 00:02:29,426
+It asks Mistral to embed uncached text, then verifies the matching
+records in Pinecone.
+
+27
+00:02:31,155 --> 00:02:36,569
+Version 8 is now live. Both counts read thirty five. Only four new
+records needed embeddings.
+
+28
+00:02:37,539 --> 00:02:44,938
+I ask the original question again. This time the more specific subnet
+wins and the lookup returns Physical Security at Branch South.
+
+29
+00:02:45,908 --> 00:02:51,044
+The graph also shows the new gateway, the owning team and the
+change that created this subnet.
+
+30
+00:02:52,014 --> 00:02:57,115
+Now I remove the address from the question. Which network supports
+cameras at the loading docks?
+
+31
+00:02:58,814 --> 00:03:06,237
+This time, both graph search and Pinecone rank the new subnet
+first. The generated answer cites block-38 at Branch South.
+
+32
+00:03:09,414 --> 00:03:13,377
+Here is the source. The loading docks are in the description we just entered.
+
+33
+00:03:13,557 --> 00:03:17,113
+The system used fresh evidence without retraining the language model.
+
+34
+00:03:18,083 --> 00:03:24,090
+I can also ask why this network was created. Commit fourteen links
+the new subnet to the warehouse expansion.
+
+35
+00:03:25,083 --> 00:03:30,463
+I used Codex to build the provider connections and test what
+happens when a synchronization fails.
+
+36
+00:03:30,643 --> 00:03:36,417
+One early answer cited internal links. I restricted the citations
+to records that the engineer can open.
+
+37
+00:03:37,387 --> 00:03:43,753
+On ten course questions, graph search was stronger on
+relationships. Vector search found more troubleshooting guidance.
+
+38
+00:03:43,933 --> 00:03:50,357
+The combined method found all the labeled evidence in the first five
+results. We still need to check each generated claim.
