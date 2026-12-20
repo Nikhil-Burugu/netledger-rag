@@ -1,4 +1,5 @@
-"""Read-only FastAPI service."""
+"""Investigations and Week 2 synchronization controls."""
+import json
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -8,7 +9,7 @@ from pydantic import BaseModel, Field
 
 from .config import SetupError
 from .runtime import runtime, snapshot, shutdown
-from .config import setting
+from .config import ROOT, setting
 
 
 @asynccontextmanager
@@ -49,6 +50,12 @@ def health():
         if setting("SYNC_DSN"):
             return {"status": "syncing", "nodes": 0}
         raise
+
+
+@app.get("/scenarios")
+def scenarios():
+    cases = json.loads((ROOT / "data/demos.json").read_text(encoding="utf-8"))
+    return [{k: case[k] for k in ("label", "question", "goal")} for case in cases]
 
 
 @app.get("/sync")

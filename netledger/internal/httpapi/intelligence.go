@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-// MountIntelligence exposes three fixed, same-origin operations. Only the
+// MountIntelligence exposes fixed, same-origin operations. Only the
 // explicitly submitted question crosses this boundary, never IPAM state,
 // database credentials, cookies, client tokens or arbitrary request headers.
 func MountIntelligence(mux *http.ServeMux, base string) {
@@ -19,7 +19,7 @@ func MountIntelligence(mux *http.ServeMux, base string) {
 	}
 	for _, op := range []struct{ method, path string }{
 		{"GET", "/health"}, {"POST", "/inspect"}, {"POST", "/investigate"},
-		{"GET", "/graph"}, {"GET", "/sync"}, {"POST", "/sync/retry"},
+		{"GET", "/scenarios"}, {"GET", "/graph"}, {"GET", "/sync"}, {"POST", "/sync/retry"},
 		{"POST", "/sync/reconcile"}, {"POST", "/sync/rebuild"},
 	} {
 		mux.HandleFunc(op.method+" /api/intelligence"+op.path, func(w http.ResponseWriter, r *http.Request) {
@@ -29,6 +29,10 @@ func MountIntelligence(mux *http.ServeMux, base string) {
 				return
 			}
 			var payload []byte
+			if op.method == "POST" && strings.HasPrefix(op.path, "/sync/") && !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
+				writeError(w, http.StatusUnsupportedMediaType, "Use JSON for synchronization controls.")
+				return
+			}
 			if op.method == "POST" && !strings.HasPrefix(op.path, "/sync/") {
 				var q struct {
 					Question string `json:"question"`

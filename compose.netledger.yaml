@@ -44,6 +44,7 @@ services:
     environment:
       NETLEDGER_LISTEN: "0.0.0.0:8081"
       NETLEDGER_AUTHOR: Week 2 demo
+      NETLEDGER_WEEK2_DEMO: "true"
       NETLEDGER_DB_HOST: ipam-db
       NETLEDGER_DB_NAME: netledger_week2
       NETLEDGER_DB_USER: demo

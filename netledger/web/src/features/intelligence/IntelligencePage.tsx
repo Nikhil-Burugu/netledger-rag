@@ -9,7 +9,8 @@ import { PageHeader } from "../../components/PageHeader";
 import { Panel } from "../../components/Panel";
 import styles from "./IntelligencePage.module.css";
 
-type RecordNode = { id: string; name: string; kind: string; text: string };
+type Scenario = { label: string; question: string; goal: string };
+type RecordNode = { recorded?: string; origin?: string; id: string; name: string; kind: string; text: string };
 type Health = { profile: "cloud" | "local"; graph: string; vectors: string; langfuse: boolean };
 type Result = {
   revision?: string;
@@ -100,6 +101,7 @@ function Evidence({ data, health }: { data: Result; health?: Health }) {
           {r.evidence.length === 0 && <p className="muted">No records available for this question.</p>}
           {r.evidence.map(n => <details key={n.id}>
             <summary><span className="addr">[{n.id}]</span> {n.name}</summary>
+            <p className="muted">{n.origin} {n.recorded && "· " + new Date(n.recorded).toLocaleString()}</p>
             <p>{n.text}</p>
           </details>)}
         </div>
@@ -114,11 +116,15 @@ export function IntelligencePage() {
   const revision = state.sync?.live?.revision;
   const [health, setHealth] = useState<Health>();
   const [question, setQuestion] = useState(examples[0][1]);
+  const [cases, setCases] = useState<Scenario[]>([]);
+  const selected = cases.find(c => c.question === question);
   const [result, setResult] = useState<Result>();
   const [pending, setPending] = useState("inspect");
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
+    getJSON<Scenario[]>(api + "scenarios").then(rows => { if (active) setCases(rows); })
+      .catch(() => { if (active) setCases([]); });
     // Opening the tab only reads the cached demo snapshot. Generation requires a click.
     Promise.all([getJSON<Health>(api + "health"), postJSON<Result>(api + "inspect", { question: examples[0][1] })])
       .then(([status, initial]) => { if (active) { setHealth(status); setResult(initial); } })
@@ -163,6 +169,14 @@ export function IntelligencePage() {
         {examples.map(([label, text]) => <button type="button" key={label} disabled={busy}
           aria-pressed={question === text} onClick={() => edit(text)}>{label}</button>)}
       </div>
+      {cases.length > 0 && <div className={styles.examples}>
+        <select aria-label="Demo scenarios" disabled={busy} value={selected?.question ?? ""}
+          onChange={e=>edit(e.target.value)}>
+          <option value="" disabled>Choose from {cases.length} more demos</option>
+          {cases.map(c=><option key={c.label} value={c.question}>{c.label}</option>)}
+        </select>
+        <span className="muted">{selected?.goal}</span>
+      </div>}
       <textarea rows={2} maxLength={2000} aria-label="Investigation question" value={question} disabled={busy}
         onChange={e => edit(e.target.value)} spellCheck={false}/>
       <div className={styles.actions}>

@@ -8,6 +8,10 @@
   display: grid; gap: var(--space-4); padding: 20px 24px; background: var(--surface);
   border: 1px solid var(--frame); border-radius: var(--r-panel); box-shadow: var(--shadow-panel);
 }
+.examples select {
+  max-width: 100%; border: 1px solid var(--frame); background: var(--ground); color: var(--steel);
+  border-radius: 7px; font: inherit; font-size: 14px; padding: 8px 12px;
+}
 .examples button {
   font-size: 13px; padding: 6px 13px; background: var(--ground); color: var(--steel);
   border: 1px solid transparent; border-radius: var(--r-pill);
@@ -58,5 +62,9 @@
   .composer, .stack section { padding: 16px; }
   .stack section > header { flex-wrap: wrap; }
   .examples { gap: 6px; }
-  .examples button { padding-inline: 10px; }
+  .examples select {
+  max-width: 100%; border: 1px solid var(--frame); background: var(--ground); color: var(--steel);
+  border-radius: 7px; font: inherit; font-size: 14px; padding: 8px 12px;
+}
+.examples button { padding-inline: 10px; }
 }

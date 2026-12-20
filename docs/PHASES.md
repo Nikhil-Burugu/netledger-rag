@@ -73,3 +73,18 @@ seconds. Pending events, failures and historical answers are explicitly marked.
 Retry acts on deferred events, reconciliation checks consistency, and the rebuild
 button asks for confirmation before queuing a fresh publication. Go forwards
 only the allowlisted API paths. The controls never send model credentials to React.
+
+## Phase 7 — Engineering scenarios
+
+The opt-in Week 2 seed applies six ordinary IPAM commits in the dedicated demo
+database. This adds camera, branch voice, South branch, recovery, database and
+Azure West records. A migration marker prevents re-creating intentionally deleted
+examples at every restart. Separate files supply topology, two previous incidents,
+a retired network and guidance. The dashboard distinguishes these from IPAM data.
+
+The scenario selector and evaluation both read [the catalog](../data/demos.json).
+The API excludes grading labels from the selector. Seven shortcuts remain available.
+The investigation engine resolves IPv6 and longest prefixes, follows owner links in
+reverse, searches change reasons and distinguishes current and retired addresses.
+The initial expansion published 34 blocks, 120 nodes, 140 links and 120 vectors.
+Twenty-nine of those records required new embeddings. Audit history will grow.

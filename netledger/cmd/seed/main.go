@@ -38,8 +38,7 @@ func run() error {
 		return err
 	}
 	if count > 0 {
-		fmt.Println("The database already has blocks, so no sample data was loaded.")
-		return nil
+		return expandDemo(ctx, db)
 	}
 
 	commit, err := ipam.Apply(ctx, db, "sample data", ipam.CommitRequest{Message: "Load sample data for the demo", Changes: sampleChanges()})
@@ -47,7 +46,7 @@ func run() error {
 		return err
 	}
 	fmt.Printf("Loaded %d sample sites and blocks as commit %d.\n", len(commit.Changes), commit.ID)
-	return nil
+	return expandDemo(ctx, db)
 }
 
 func sampleChanges() []ipam.Change {

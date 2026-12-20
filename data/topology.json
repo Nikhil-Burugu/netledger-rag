@@ -1,4 +1,72 @@
 {
-  "nodes": [],
-  "links": []
+  "nodes": [
+    {
+      "id": "south",
+      "kind": "Device",
+      "name": "BS-RTR-01",
+      "text": "Branch South data uses the WAN hub in the documented topology."
+    },
+    {
+      "id": "inc-billing",
+      "kind": "Incident",
+      "name": "INC-7014",
+      "text": "A previous billing outage affected HTTPS after a return route was omitted. Cloud Network Ops restored the route. This closed training incident does not establish a current cause."
+    },
+    {
+      "id": "inc-voice",
+      "kind": "Incident",
+      "name": "INC-7015",
+      "text": "Branch South phones lost registration during a voice VLAN migration. The local team corrected the VLAN assignment."
+    },
+    {
+      "id": "archived-lab",
+      "kind": "Retired",
+      "name": "10.91.12.0/24",
+      "text": "Previous pilot network for the disaster recovery rehearsal. Retired after the exercise. Historical training record only."
+    },
+    {
+      "id": "archive-change",
+      "kind": "Commit",
+      "name": "CHG-10004",
+      "text": "Removed the temporary rehearsal subnet 10.91.12.0/24 after the disaster recovery exercise ended."
+    },
+    {
+      "id": "voice-guide",
+      "kind": "Document",
+      "name": "Voice incident procedure",
+      "text": "For phone registration issues verify the recorded voice VLAN and collect the switch port configuration."
+    }
+  ],
+  "links": [
+    [
+      "172.24.2.0/24",
+      "GATEWAY_DEVICE",
+      "south"
+    ],
+    [
+      "south",
+      "DOCUMENTED_NEXT",
+      "hub"
+    ],
+    [
+      "inc-billing",
+      "AFFECTED",
+      "app"
+    ],
+    [
+      "inc-voice",
+      "AFFECTED",
+      "172.24.3.0/24"
+    ],
+    [
+      "archive-change",
+      "CHANGED",
+      "archived-lab"
+    ],
+    [
+      "voice-guide",
+      "DESCRIBES",
+      "inc-voice"
+    ]
+  ]
 }

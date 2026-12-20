@@ -9,6 +9,22 @@ from .config import ROOT
 from .native import contains
 
 
+def addresses_in(text):
+    """Collect address literals in order, including compressed IPv6 and CIDR input."""
+    found = []
+    for token in re.findall(r"[0-9a-fA-F:.]+", text):
+        raw = token.strip(".")
+        if raw.count(":") < 2 and raw.count(".") != 3:
+            continue
+        try:
+            addr = str(ipaddress.ip_address(raw))
+        except ValueError:
+            continue
+        if addr not in found:
+            found.append(addr)
+    return found
+
+
 class Snapshot:
     def __init__(self, data: dict):
         self.data = data
@@ -73,8 +89,9 @@ class Snapshot:
                 and n.get("cidr") and n["cidr"] not in planned]
 
     def changes(self, block_id):
-        return [self.nodes[e["from"]] for e in self.edges
-                if e["rel"] == "CHANGED" and e["to"] == block_id]
+        return sorted([self.nodes[e["from"]] for e in self.edges
+                       if e["rel"] == "CHANGED" and e["to"] == block_id],
+                      key=lambda n: n.get("commit",0), reverse=True)
 
     def investigate(self, question: str):
         """Resolve explicit facts and retain ordered references for citations."""
@@ -94,8 +111,72 @@ class Snapshot:
                     "hypotheses": hypotheses, "checks": checks, "documented_path": path,
                     "limitations": ["Synthetic snapshot. Live forwarding is unverified."]}
 
-        addresses = list(dict.fromkeys(re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", question)))
-        matched = [n for n in self.nodes.values() if n["name"].casefold() in q]
+        addresses = addresses_in(question)
+        matched = [n for n in self.nodes.values() if n["kind"] != "Retired" and
+                   re.search(r"(?<!\w)" + re.escape(n["name"].casefold()) + r"(?!\w)", q)]
+        if len(addresses) == 1 and any(w in q for w in ("delet", "removed", "previously used", "retired")):
+            retired = [n for n in self.nodes.values() if n["kind"] == "Retired"
+                       and contains(n["name"], addresses[0])]
+            for n in retired:
+                add(n, *self.changes(n["id"]))
+                facts.append(f"{n['text']} [{n['id']}]")
+                facts.extend(f"{c['name']} [{c['id']}]. {c['text']}" for c in self.changes(n["id"]))
+            if not retired:
+                facts.append("No retired allocation is recorded for this address.")
+            return finish(abstain=not retired)
+        if not addresses and any(w in q for w in ("incident", "outage", "previously", "past failure")):
+            terms = set(re.findall(r"\w+", q)) - {"the","was","have","we","a","an","for","did","previously","incident","outage","before","is","any","issues","previous","past","failure","with","what","to"}
+            for n in self.nodes.values():
+                if n["kind"] == "Incident" and (not terms or terms & set(re.findall(r"\w+", n["text"].lower()))):
+                    add(n, *self.related(n["id"], "AFFECTED"))
+                    facts.append(f"{n['name']} [{n['id']}]. {n['text']}")
+            if not evidence:
+                facts.append("No related incident is recorded.")
+            return finish(abstain=not evidence)
+        if any(w in q for w in ("maintenance", "depend", "affected", "impact")):
+            for device in (n for n in matched if n["kind"] == "Device"):
+                add(device)
+                for app in (n for n in self.nodes.values() if n["kind"] == "Application"):
+                    for subnet in self.related(app["id"], "USES_SUBNET"):
+                        for vnet in self.related(subnet["id"], "IN_VNET"):
+                            hops = self.path(device["id"], vnet["id"])
+                            if hops:
+                                add(app, subnet, *hops)
+                                facts.append(f"{app['name']} [{app['id']}] has a documented dependency via "
+                                             f"{device['name']} [{device['id']}]. Actual impact is unverified.")
+                if not facts:
+                    facts.append("No downstream application is documented for this device.")
+                return finish()
+        if not addresses:
+            teams = {n["id"] for n in matched if n["kind"] == "Team"}
+            sites = {n["id"] for n in matched if n["kind"] == "Site"}
+            kinds = {n["name"] for n in matched if n["kind"] == "VLANType"}
+            recent = any(w in q for w in ("recent", "changed", "history", "introduced"))
+            if teams or kinds or sites or recent:
+                for b in self.nodes.values():
+                    if b["kind"] != "Block":
+                        continue
+                    owners = self.related(b["id"], "OWNED_BY")
+                    places = self.related(b["id"], "IN_SITE")
+                    if teams and not teams.intersection(o["id"] for o in owners):
+                        continue
+                    if sites and not sites.intersection(s["id"] for s in places):
+                        continue
+                    if kinds and b.get("vlan_type") not in kinds:
+                        continue
+                    if recent and not (teams or sites or kinds):
+                        terms = set(re.findall(r"\w+", q)) - {"why","did","what","was","recent","recently","changed","changes","change","the","for","in","which","were","introduced","during","environment","networks","owner","history","of","show","me"}
+                        history = self.changes(b["id"])
+                        if not history or (terms and not any(terms <= set(re.findall(r"\w+", c["text"].lower())) for c in history)):
+                            continue
+                    add(b, *owners, *places)
+                    facts.append(f"{b['text']} [{b['id']}]")
+                    if recent:
+                        for c in self.changes(b["id"])[:3]:
+                            add(c)
+                            facts.append(f"{c.get('recorded','')} {c['name']} [{c['id']}]. {c['text']}")
+                if evidence:
+                    return finish()
         blocks = {}
         for raw in addresses:
             found = self.containing(raw)
@@ -134,10 +215,10 @@ class Snapshot:
                 facts.append(f"{label} — " + (value or "missing from this record") + ".")
             if any(w in q for w in ("routing domain", "vrf")):
                 add(*self.related(block["id"], "IN_VRF"))
-            if any(w in q for w in ("chang", "history", "commit", "reserved")):
+            if any(w in q for w in ("chang", "history", "commit", "reserved", "why was", "created")):
                 changes = self.changes(block["id"])
                 add(*changes)
-                facts.extend(f"{c['name']} [{c['id']}]. {c['text']}" for c in changes)
+                facts.extend(f"{c.get('recorded','')} {c['name']} [{c['id']}]. {c['text']}" for c in changes)
                 if not changes:
                     facts.append("No change history is recorded for this block.")
                 checks.append("Compare the recorded intent with the deployment record.")
@@ -206,7 +287,7 @@ class Snapshot:
         words = tokens(question)
         q = question.lower()
         seeds = {n["id"] for n in self.nodes.values() if n["name"].lower() in q}
-        for raw in re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", question):
+        for raw in addresses_in(question):
             blocks = self.containing(raw)
             if blocks:
                 seeds.add(blocks[0]["id"])

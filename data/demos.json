@@ -1,0 +1,184 @@
+[
+  {
+    "label": "Camera owner",
+    "question": "Who owns 172.24.10.45?",
+    "goal": "Locate the CCTV allocation and owning team",
+    "gold": [
+      "Block:172.24.10.0/24",
+      "Team:Physical Security"
+    ]
+  },
+  {
+    "label": "Surveillance",
+    "question": "Which network supports surveillance cameras?",
+    "goal": "Find CCTV using different terminology",
+    "gold": [
+      "Block:172.24.10.0/24"
+    ]
+  },
+  {
+    "label": "Team inventory",
+    "question": "Which subnets belong to Physical Security?",
+    "goal": "Follow ownership backwards",
+    "gold": [
+      "Team:Physical Security",
+      "Block:172.24.10.0/24"
+    ]
+  },
+  {
+    "label": "Change reason",
+    "question": "Why was 172.24.10.0/24 created?",
+    "goal": "Review CHG-10452 and its recorded purpose",
+    "gold": [
+      "Block:172.24.10.0/24",
+      "Change:CHG-10452"
+    ]
+  },
+  {
+    "label": "Voice",
+    "question": "Which voice networks exist across branch offices?",
+    "goal": "Compare both branch voice subnets",
+    "gold": [
+      "Block:172.24.1.0/24",
+      "Block:172.24.3.0/24"
+    ]
+  },
+  {
+    "label": "Longest prefix",
+    "question": "Which allocation contains 172.16.4.20?",
+    "goal": "Select the application /24 inside the server /20",
+    "gold": [
+      "Block:172.16.4.0/24"
+    ]
+  },
+  {
+    "label": "South to billing",
+    "question": "Why can't 172.24.2.67 reach 10.80.6.20 over HTTPS?",
+    "goal": "Trace a second branch to Azure and review verification checks",
+    "gold": [
+      "Device:BS-RTR-01",
+      "Device:AZ-FW-01",
+      "Block:10.80.6.0/24"
+    ]
+  },
+  {
+    "label": "Past incident",
+    "question": "Have we previously experienced connectivity issues with billing?",
+    "goal": "Retrieve the closed billing incident",
+    "gold": [
+      "Incident:INC-7014",
+      "Application:Billing API"
+    ]
+  },
+  {
+    "label": "Unplanned range",
+    "question": "Which observed Azure allocations are missing from IPAM?",
+    "goal": "Compare the observed 10.80.7.0/24 with exact plans",
+    "gold": [
+      "Observation:Azure scan discrepancy"
+    ]
+  },
+  {
+    "label": "Recovery history",
+    "question": "What changed recently in the disaster recovery environment?",
+    "goal": "Read the newest recorded recovery change",
+    "gold": [
+      "Block:172.17.5.0/24",
+      "Change:CHG-10455"
+    ]
+  },
+  {
+    "label": "Maintenance",
+    "question": "Which systems could be affected by maintenance on AZ-GW-01?",
+    "goal": "Trace documented billing dependencies",
+    "gold": [
+      "Device:AZ-GW-01",
+      "Application:Billing API",
+      "Block:10.80.6.0/24"
+    ]
+  },
+  {
+    "label": "Unknown IP",
+    "question": "Who owns 192.0.2.50?",
+    "goal": "Abstain outside the inventory",
+    "gold": []
+  },
+  {
+    "label": "Retired subnet",
+    "question": "What was 10.91.12.0/24 previously used for and why was it removed?",
+    "goal": "Review archived training evidence",
+    "gold": [
+      "Retired:10.91.12.0/24",
+      "Commit:CHG-10004"
+    ]
+  },
+  {
+    "label": "IPv6",
+    "question": "Which allocation contains 2001:db8:100::25?",
+    "goal": "Resolve an IPv6 host to its /48",
+    "gold": [
+      "Block:2001:db8:100::/48"
+    ]
+  },
+  {
+    "label": "Office expansion",
+    "question": "Which networks were introduced during the office expansion?",
+    "goal": "Connect the deployment reason to the subnet",
+    "gold": [
+      "Block:172.24.10.0/24",
+      "Change:CHG-10452"
+    ]
+  },
+  {
+    "label": "Storage",
+    "question": "Which site contains 172.16.18.35?",
+    "goal": "Find the DC East storage network",
+    "gold": [
+      "Block:172.16.18.0/24",
+      "Site:DC East"
+    ]
+  },
+  {
+    "label": "Azure database",
+    "question": "Who owns 10.80.8.15?",
+    "goal": "Distinguish the database tier from billing",
+    "gold": [
+      "Block:10.80.8.0/24",
+      "Team:Database Engineering"
+    ]
+  },
+  {
+    "label": "Azure West",
+    "question": "Who owns 10.90.10.50?",
+    "goal": "Check recovery application ownership",
+    "gold": [
+      "Block:10.90.10.0/24",
+      "Team:Cloud Network Ops"
+    ]
+  },
+  {
+    "label": "Network lab",
+    "question": "Which site contains 192.168.10.100?",
+    "goal": "Find the lab in Headquarters",
+    "gold": [
+      "Block:192.168.10.0/24",
+      "Site:Headquarters"
+    ]
+  },
+  {
+    "label": "Printer",
+    "question": "Which subnet contains 172.20.5.51?",
+    "goal": "Locate the floor printer allocation",
+    "gold": [
+      "Block:172.20.5.0/24"
+    ]
+  },
+  {
+    "label": "Voice incident",
+    "question": "Which previous incident affected voice registration?",
+    "goal": "Review a prior VLAN migration",
+    "gold": [
+      "Incident:INC-7015"
+    ]
+  }
+]
