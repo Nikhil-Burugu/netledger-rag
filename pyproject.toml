@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "NetLedger Intelligence network investigation workbench"
 requires-python = ">=3.12,<3.14"
 dependencies = [
+  "psycopg[binary]>=3.2,<4",
   "fastapi>=0.115,<1",
   "uvicorn>=0.30,<1",
   "neo4j>=5.26,<6",
