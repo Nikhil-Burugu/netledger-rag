@@ -2,22 +2,21 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from .config import SetupError
-from .runtime import runtime, snapshot
+from .runtime import runtime, snapshot, shutdown
+from .config import setting
 
 
 @asynccontextmanager
 async def lifespan(app):
-    service = runtime()
     try:
         yield
     finally:
-        service.close()
-        runtime.cache_clear()
+        shutdown()
 
 
 app = FastAPI(title="NetLedger Intelligence", version="0.2.0", lifespan=lifespan)
@@ -44,7 +43,33 @@ class Endpoints(BaseModel):
 
 @app.get("/health")
 def health():
-    return runtime().health()
+    try:
+        return runtime().health()
+    except SetupError:
+        if setting("SYNC_DSN"):
+            return {"status": "syncing", "nodes": 0}
+        raise
+
+
+@app.get("/sync")
+def sync_status():
+    from .sync import status
+    return status()
+
+
+@app.post("/sync/{action}")
+def sync_action(action: str, request: Request):
+    from .sync import enqueue
+    if request.headers.get("content-type", "").split(";")[0] != "application/json":
+        raise HTTPException(415, "Send synchronization actions as JSON.")
+    return enqueue(action)
+
+
+@app.get("/graph")
+def graph():
+    current = runtime()
+    return {"revision": current.revision, "nodes": list(current.data.nodes.values()),
+            "edges": current.data.edges}
 
 
 @app.post("/investigate")
@@ -55,7 +80,9 @@ def investigate(request: Question):
 @app.post("/inspect")
 def inspect_records(request: Question):
     """Read the loaded graph through deterministic tools without a model or trace."""
-    return {"question": request.question, "investigation": snapshot().investigate(request.question),
+    current = runtime()
+    return {"question": request.question, "investigation": current.data.investigate(request.question),
+            "revision": current.revision,
             "answer_source": "tools"}
 
 
@@ -67,12 +94,13 @@ def path(request: Endpoints):
 
 @app.get("/ownership/{address}")
 def ownership(address: str):
-    blocks = snapshot().containing(address)
+    data = snapshot()
+    blocks = data.containing(address)
     if not blocks:
         raise HTTPException(status_code=404, detail="No matching allocation")
     block = blocks[0]
-    return {"block": block, "owners": snapshot().related(block["id"], "OWNED_BY"),
-            "sites": snapshot().related(block["id"], "IN_SITE")}
+    return {"block": block, "owners": data.related(block["id"], "OWNED_BY"),
+            "sites": data.related(block["id"], "IN_SITE")}
 
 
 @app.get("/discrepancies")
@@ -82,7 +110,8 @@ def discrepancies():
 
 @app.get("/changes/{block_id}")
 def changes(block_id: str):
-    block = snapshot().nodes.get(block_id)
+    data = snapshot()
+    block = data.nodes.get(block_id)
     if not block or block["kind"] != "Block":
         raise HTTPException(status_code=404, detail="Unknown block ID")
-    return {"block": block, "changes": snapshot().changes(block_id)}
+    return {"block": block, "changes": data.changes(block_id)}

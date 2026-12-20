@@ -45,3 +45,21 @@ The manifest records attempted IDs before writes so a crash cannot lose track of
 a partially written batch. Deletes target [explicit IDs in the staging namespace](https://docs.pinecone.io/reference/api/2026-04/data-plane/delete).
 Read-back checks IDs and digests, with a bounded wait for index propagation.
 The local profile uses Neo4j lexical embeddings and sends no records to providers.
+
+## Phase 5 — Publish and refresh
+
+The Python worker polls every two seconds while holding a PostgreSQL session
+advisory lock. It batches visible commits under repeatable read, verifies the
+inactive graph and corresponding vectors, then commits the pointer, graph
+read-back and event statuses together. If cloud access fails the last successful
+version stays readable. A process restart reclaims interrupted work. Backoff
+is bounded, and five failed attempts expose a retryable failure. Reconciliation
+runs every five minutes and on startup. A manual rebuild refreshes the inactive
+copy and reuses content-addressed embeddings.
+
+API and MCP requests check the publication version. A change replaces the
+in-memory graph and Pinecone namespace together. The version check after vector
+search rejects a cross-version result. Local live queries use lexical similarity
+in memory. The baseline CLI and its separate Neo4j records are still available.
+One active worker profile is intended at a time. After a profile switch the
+new worker reconciles all committed state before reporting freshness.

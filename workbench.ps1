@@ -38,18 +38,16 @@ try {
             Invoke-NetLedgerCompose build api netledger
             if ($Cloud) {
                 Invoke-NetLedgerCli check
-            } else {
-                Invoke-NetLedgerCompose up -d --wait neo4j
-                Invoke-NetLedgerCli seed
             }
-            Invoke-NetLedgerCompose up -d --wait --force-recreate --no-deps api
-            Invoke-NetLedgerCompose up -d --wait netledger
-            for ($attempt = 1; $attempt -le 15; $attempt++) {
+            Invoke-NetLedgerCompose stop worker
+            Invoke-NetLedgerCompose up -d --wait neo4j ipam-db netledger
+            Invoke-NetLedgerCompose up -d --wait --force-recreate --no-deps worker api
+            for ($attempt = 1; $attempt -le 90; $attempt++) {
                 try {
                     $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8081/api/intelligence/health' -TimeoutSec 3
                     if ($health.status -eq 'ok') { break }
                 } catch {
-                    if ($attempt -eq 15) { throw 'NetLedger could not reach Intelligence.' }
+                    if ($attempt -eq 90) { throw 'NetLedger could not reach Intelligence.' }
                 }
                 Start-Sleep -Seconds 1
             }
@@ -75,7 +73,7 @@ try {
         'mcp' {
             Invoke-NetLedgerCompose run --rm -T --no-deps api python -m netrag.mcp_server
         }
-        'stop' { Invoke-NetLedgerCompose stop netledger ipam-db api neo4j }
+        'stop' { Invoke-NetLedgerCompose stop worker netledger ipam-db api neo4j }
     }
 } finally {
     Pop-Location

@@ -55,10 +55,11 @@ class InvestigationTests(unittest.TestCase):
     def test_inspect_without_hosted_calls(self):
         from unittest.mock import patch
         from netrag.api import Question, inspect_records
-        with patch("netrag.api.snapshot", return_value=self.s), patch("netrag.api.runtime") as rt:
+        with patch("netrag.api.runtime") as rt:
+            rt.return_value.data = self.s
             result = inspect_records(Question(question="Who owns 172.20.4.37?"))
             self.assertEqual(result["answer_source"], "tools")
-            rt.assert_not_called()
+            rt.return_value.investigate.assert_not_called()
 
 
 if __name__ == "__main__":

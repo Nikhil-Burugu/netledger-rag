@@ -1,7 +1,7 @@
 """Optional MCP access to read-only investigation tools."""
 from mcp.server.fastmcp import FastMCP
 
-from .runtime import runtime, snapshot
+from .runtime import runtime, snapshot, shutdown
 
 mcp = FastMCP("netledger-intelligence")
 
@@ -46,5 +46,4 @@ if __name__ == "__main__":
     try:
         mcp.run()
     finally:
-        if runtime.cache_info().currsize:
-            runtime().close()
+        shutdown()

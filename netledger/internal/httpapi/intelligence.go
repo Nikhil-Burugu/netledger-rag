@@ -19,6 +19,8 @@ func MountIntelligence(mux *http.ServeMux, base string) {
 	}
 	for _, op := range []struct{ method, path string }{
 		{"GET", "/health"}, {"POST", "/inspect"}, {"POST", "/investigate"},
+		{"GET", "/graph"}, {"GET", "/sync"}, {"POST", "/sync/retry"},
+		{"POST", "/sync/reconcile"}, {"POST", "/sync/rebuild"},
 	} {
 		mux.HandleFunc(op.method+" /api/intelligence"+op.path, func(w http.ResponseWriter, r *http.Request) {
 			const unavailable = "Intelligence is unavailable. Check the Week 2 API and try again."
@@ -27,7 +29,7 @@ func MountIntelligence(mux *http.ServeMux, base string) {
 				return
 			}
 			var payload []byte
-			if op.method == "POST" {
+			if op.method == "POST" && !strings.HasPrefix(op.path, "/sync/") {
 				var q struct {
 					Question string `json:"question"`
 				}

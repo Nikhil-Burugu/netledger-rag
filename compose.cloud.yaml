@@ -6,6 +6,10 @@ services:
       RAG_SECRETS_FILE: /run/secrets/integrations
     secrets: [integrations]
   seed: *hosted
+  worker:
+    <<: *hosted
+    image: netledgerrag-api
+    command: ["python", "-u", "-m", "netrag.sync"]
 secrets:
   integrations:
     file: ./.env
