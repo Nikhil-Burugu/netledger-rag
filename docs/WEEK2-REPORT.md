@@ -1,5 +1,9 @@
 # NetLedger Intelligence | Week 2, Project 3
 
+The [CCTV course package](course-submission/cctv/README.md) includes the recorded demo,
+the editable report, captions and a [walkthrough with screenshots](course-submission/cctv/walkthrough.md).
+This page preserves the original comparison and an alternative presentation plan.
+
 ## What I built
 
 A network engineer investigating an HTTPS failure may need an IP allocation,
@@ -131,4 +135,4 @@ retrieval on two phrasings. The original NetLedger installation is independent.
 | 3:05–3:45 | Ask about 192.0.2.1 and show the missing-evidence response. Explain the citation fix and AI coding assistance. |
 | 3:45–4:40 | Compare the site, path and runbook questions in this report. State the limits of the sample. |
 
-This is a draft for the required course document. The private code repository is separate from the course submission. No recording or course form has been submitted.
+This alternative outline uses the initial dataset. The recorded CCTV demonstration uses the expanded inventory.

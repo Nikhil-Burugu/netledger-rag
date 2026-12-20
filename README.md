@@ -8,6 +8,11 @@ The original NetLedger checkout and database are independent.
 
 [Start here](docs/01-project-overview.md) · [Demo scenarios](docs/09-demo-scenarios.md) · [Course report](docs/WEEK2-REPORT.md) · [Phase log](docs/PHASES.md)
 
+**[Watch the three CCTV demos](docs/course-submission/cctv/README.md)** or follow the
+[illustrated walkthrough](docs/course-submission/cctv/walkthrough.md). In 3 minutes
+53 seconds, follow a camera IP to its owner, find a subnet by description
+and watch a new IPAM allocation become searchable in Intelligence.
+
 ## Run locally
 
 Open Docker Desktop and PowerShell in the repository root. No provider keys

@@ -1,5 +1,12 @@
 # Changelog
 
+## CCTV course demonstration
+
+- Added a [narrated walkthrough](docs/course-submission/cctv/README.md) with timed
+  captions, a transcript, an editable report and 15 application screenshots.
+- Documented the recorded Branch South commit, publication timing and
+  before-and-after results. The seed data and application code are unchanged.
+
 ## Synchronized Week 2 demo
 
 - Captured IPAM commits in PostgreSQL and added a worker with verification,

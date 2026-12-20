@@ -141,3 +141,23 @@ tracked files and history for sensitive values, the independent original
 checkout and private visibility before sending code. The intended release
 target is [the private repository](https://github.com/Nikhil-Burugu/netledger-rag).
 The project uses synthetic data and remains a single-user localhost demo.
+
+## Phase 11 — Recorded CCTV investigations
+
+The [recording and transcript](course-submission/cctv/README.md) cover three
+engineer workflows. A direct IP lookup found Physical Security at Branch
+North. Asking about surveillance without an IP produced no direct match.
+The graph ranked the CCTV block third and Pinecone ranked it first.
+
+For the live update, Commit 14 added Branch South CCTV (172.24.11.0/24)
+to this Week 2 installation. Event 32 published version 8 on its first
+attempt. The worker took 10.45 seconds. The verified inventory grew from
+34 to 35 blocks, 127 to 131 graph nodes and vectors, and 145 to 152 links.
+A question about the loading docks found the new description in block-38.
+The subnet remains available for repeat lookups. New installations still
+start with the original 34 blocks.
+
+The [illustrated report](course-submission/cctv/walkthrough.md) traces the
+same questions to their source records. The course comparison uses the
+original ten labeled questions. The expanded evaluation predates this
+recording and the Branch South change.
