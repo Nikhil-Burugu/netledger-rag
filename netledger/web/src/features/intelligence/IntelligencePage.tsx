@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, Boxes, Cloud, Database, Network, Router, Shield, Sparkles, Workflow } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
+import { Freshness, GraphView, SyncView, useSync } from "./Knowledge";
+import knowledge from "./Knowledge.module.css";
 import { getJSON, postJSON } from "../../api/client";
 import { Button } from "../../components/Button";
 import { PageHeader } from "../../components/PageHeader";
@@ -10,6 +12,7 @@ import styles from "./IntelligencePage.module.css";
 type RecordNode = { id: string; name: string; kind: string; text: string };
 type Health = { profile: "cloud" | "local"; graph: string; vectors: string; langfuse: boolean };
 type Result = {
+  revision?: string;
   question: string; answer_source: string; answer?: string; warning?: string;
   investigation: {
     findings: string[]; evidence: RecordNode[]; documented_path: RecordNode[];
@@ -105,6 +108,10 @@ function Evidence({ data, health }: { data: Result; health?: Health }) {
 }
 
 export function IntelligencePage() {
+  const [params] = useSearchParams();
+  const view = params.get("view") || "investigate";
+  const state = useSync();
+  const revision = state.sync?.live?.revision;
   const [health, setHealth] = useState<Health>();
   const [question, setQuestion] = useState(examples[0][1]);
   const [result, setResult] = useState<Result>();
@@ -144,6 +151,13 @@ export function IntelligencePage() {
       lead="Compare recorded network facts with a cited explanation."
       actions={<div className={styles.status}><Workflow size={16} aria-hidden="true"/>
         {health ? health.graph + " · " + (health.langfuse ? "Tracing on" : "Tracing off") : "Synthetic demo"}</div>} />
+    <nav className={knowledge.nav} aria-label="Intelligence views">
+      {[["investigate","Investigate"],["graph","Knowledge Graph"],["sync","Synchronization"]].map(([id,label]) =>
+        <Link key={id} to={"?view="+id} aria-current={view===id?"page":undefined}>{label}</Link>)}
+    </nav>
+    <Freshness {...state}/>
+    {state.sync?.stale && <p className={styles.warn} role="status">Changes are pending. Results reflect the last verified version.</p>}
+    {view==="graph" ? <GraphView revision={revision}/> : view==="sync" ? <SyncView sync={state.sync}/> : <>
     <section className={styles.composer} aria-label="Investigation">
       <div className={styles.examples}>
         {examples.map(([label, text]) => <button type="button" key={label} disabled={busy}
@@ -165,7 +179,9 @@ export function IntelligencePage() {
       {error && <p className={styles.error} role="alert">{error}</p>}
     </section>
     <div className={styles.stack} aria-live="polite" aria-busy={busy}>
+      {result?.revision && revision && result.revision!==revision && <p className={styles.warn}>A newer version is available. Run this question again to refresh the answer.</p>}
       {result && <Evidence key={result.question} data={result} health={health}/>}
     </div>
+    </>}
   </div>;
 }

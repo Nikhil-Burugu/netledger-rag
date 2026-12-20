@@ -63,3 +63,13 @@ search rejects a cross-version result. Local live queries use lexical similarity
 in memory. The baseline CLI and its separate Neo4j records are still available.
 One active worker profile is intended at a time. After a profile switch the
 new worker reconciles all committed state before reporting freshness.
+
+## Phase 6 — Operational views
+
+IPAM → Intelligence now has Investigate, Knowledge Graph and Synchronization.
+The graph explorer follows directed relationships one step at a time and resolves
+IPv4 or IPv6 addresses to matching prefixes. The dashboard refreshes every three
+seconds. Pending events, failures and historical answers are explicitly marked.
+Retry acts on deferred events, reconciliation checks consistency, and the rebuild
+button asks for confirmation before queuing a fresh publication. Go forwards
+only the allowlisted API paths. The controls never send model credentials to React.
