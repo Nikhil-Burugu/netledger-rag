@@ -22,3 +22,15 @@ One row covers a bulk edit. The worker takes a consistent reading of all blocks 
 parents, so indirect reparenting is captured even if only the new parent has a log entry.
 The worker claims explicit event IDs rather than assuming ID order equals commit order.
 The outbox is for ingestion. The existing source tables remain authoritative.
+
+## Phase 3 — Graph projection and recovery
+
+The projection reads sites, blocks, VLAN types and commit changes in one snapshot.
+Block IDs normally follow PostgreSQL IDs. Four named demo CIDRs keep their citation
+aliases for the existing path example. Source IDs remain on those nodes too.
+The newest block lifetime ends at its creation event. Older lives live under
+retired nodes. Static runbooks and topology attach only to present endpoints.
+An installation UUID scopes two slots per profile. Neo4j receives a diff against
+the inactive slot. Updates replace properties, including removal of obsolete fields.
+Edges are compared separately. Only matching slot nodes and links are eligible
+for deletion. A full read-back must match the expected graph digest.

@@ -38,10 +38,11 @@ def use_aura():
 
 class Neo4jStore:
     """Immutable demo revisions in their own label. No deletes or graph-wide reads."""
-    def __init__(self, sample):
+    def __init__(self, sample, slot=None):
         from neo4j import GraphDatabase
         self.sample = sample
-        self.revision = corpus_id(sample)
+        self.expected = corpus_id(sample)
+        self.revision = slot or self.expected
         if use_aura():
             validate_aura()
             uri, user, password = map(setting, ("AURA_URI", "AURA_USER", "AURA_PASSWORD"))
@@ -106,9 +107,52 @@ class Neo4jStore:
             for key in ("uid", "revision", "embedding"):
                 n.pop(key, None)
         data = Snapshot({"nodes": nodes, "edges": edges, "questions": self.sample.data["questions"]})
-        if corpus_id(data) != self.revision:
+        if corpus_id(data) != self.expected:
             raise SetupError("Demo graph is missing or differs from the fixture. Check the seed.")
         return data
+
+    def stage(self):
+        """Apply an exact diff inside one inactive, installation-owned graph slot."""
+        if not re.fullmatch(r"ipam-[0-9a-f]{32}-(cloud|local)-[ab]", self.revision):
+            raise SetupError("Invalid graph slot.")
+        with self.session() as s:
+            s.run("CREATE CONSTRAINT nlweek2_uid IF NOT EXISTS "
+                  "FOR (n:NLWeek2) REQUIRE n.uid IS UNIQUE").consume()
+            stats = s.execute_write(self._diff)
+        self.load()
+        return stats
+
+    def _diff(self, tx):
+        slot = self.revision
+        old = {}
+        for record in tx.run("MATCH (n:NLWeek2 {revision:$slot}) RETURN n", slot=slot):
+            n = dict(record["n"])
+            old[n["id"]] = {k: v for k, v in n.items() if k not in ("uid", "revision", "embedding")}
+        links = {r["id"]: (r["a"], r["rel"], r["b"]) for r in tx.run(
+            "MATCH (a:NLWeek2 {revision:$slot})-[r:NL_WEEK2_LINK]->(b:NLWeek2 {revision:$slot}) "
+            "RETURN a.id AS a, r.rel AS rel, b.id AS b, r.id AS id", slot=slot)}
+        wanted = {e["id"]: (e["from"], e["rel"], e["to"]) for e in self.sample.edges}
+        obsolete = [i for i, e in links.items() if wanted.get(i) != e]
+        deleted = sorted(old.keys() - self.sample.nodes.keys())
+        if obsolete:
+            tx.run("MATCH (:NLWeek2 {revision:$slot})-[r:NL_WEEK2_LINK]->(:NLWeek2 {revision:$slot}) "
+                   "WHERE r.id IN $ids DELETE r", slot=slot, ids=obsolete).consume()
+        if deleted:
+            tx.run("MATCH (n:NLWeek2 {revision:$slot}) WHERE n.id IN $ids DELETE n",
+                   slot=slot, ids=deleted).consume()
+        changed = [n for i, n in self.sample.nodes.items() if old.get(i) != n]
+        vecs = LocalHashEmbeddings()([n["name"] + " " + n["text"] for n in changed])
+        rows = [{**n, "revision": slot, "uid": slot + ":" + n["id"], "embedding": vec}
+                for n, vec in zip(changed, vecs, strict=True)]
+        if rows:
+            tx.run("UNWIND $rows AS row MERGE (n:NLWeek2 {uid:row.uid}) SET n = row",
+                   rows=rows).consume()
+        new = [{"src": slot + ":" + a, "dst": slot + ":" + b, "id": i, "rel": rel}
+               for i, (a, rel, b) in wanted.items() if links.get(i) != (a, rel, b)]
+        if new:
+            self._merge(tx, [], new)
+        return {"nodes_written": len(rows), "nodes_removed": len(deleted),
+                "links_written": len(new), "links_removed": len(obsolete)}
 
     def search(self, vector, limit=5):
         # Exact cosine within this revision keeps a 25-record benchmark reproducible.
