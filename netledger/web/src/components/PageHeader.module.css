@@ -1,0 +1,14 @@
+/* Screen title as a big tight headline, a short muted description, and buttons on the right. */
+
+.header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+.text { display: grid; gap: var(--space-2); min-width: 0; }
+.title {
+  font: 700 var(--size-title)/1 var(--font-display);
+  letter-spacing: var(--display-track);
+}
+.lead { max-width: 64ch; color: var(--muted); font-size: 16px; }
+.actions { display: flex; gap: var(--space-2); }
+
+@media (max-width: 900px) {
+  .title { font-size: 34px; }
+}

@@ -1,0 +1,22 @@
+/* State labels: small pill tags such as Used, Reserved, Pending and Live. */
+
+.label {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  font: var(--label-weight) var(--size-tag)/1 var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-track);
+  white-space: nowrap;
+}
+
+.used { color: var(--ink); border-color: var(--border); }
+.free { color: var(--muted); }
+.reserved { color: var(--ink); background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 6px); }
+.pending { color: var(--mine); border-color: var(--mine); }
+.removing { color: var(--mine); border-color: var(--mine); border-style: dashed; }
+/* Live: an orange dot in front of the word, like a reading that is coming in */
+.live { color: var(--ink); border-color: var(--border); }
+.live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }

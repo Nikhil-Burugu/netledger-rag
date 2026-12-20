@@ -1,0 +1,386 @@
+{
+  "description": "Synthetic hybrid network. DOCUMENTED_NEXT describes an intended path only.",
+  "nodes": [
+    {
+      "id": "branch",
+      "kind": "Site",
+      "name": "Branch North",
+      "text": "Branch North office uses the corporate WAN."
+    },
+    {
+      "id": "azure",
+      "kind": "Site",
+      "name": "Azure East",
+      "text": "Azure East hosts the application environment."
+    },
+    {
+      "id": "team",
+      "kind": "Team",
+      "name": "Branch Network Ops",
+      "text": "Branch Network Ops owns the branch address allocation."
+    },
+    {
+      "id": "cloud",
+      "kind": "Team",
+      "name": "Cloud Network Ops",
+      "text": "Cloud Network Ops owns the Azure application subnet."
+    },
+    {
+      "id": "root",
+      "kind": "Block",
+      "name": "172.20.0.0/16",
+      "text": "Regional allocation for branch networks."
+    },
+    {
+      "id": "src",
+      "kind": "Block",
+      "name": "172.20.4.0/24",
+      "text": "Branch North user subnet, VLAN 120, gateway 172.20.4.1."
+    },
+    {
+      "id": "dst",
+      "kind": "Block",
+      "name": "10.80.6.0/24",
+      "text": "Azure application subnet for the billing service."
+    },
+    {
+      "id": "wan",
+      "kind": "Block",
+      "name": "10.80.0.0/16",
+      "text": "Azure regional address allocation."
+    },
+    {
+      "id": "br",
+      "kind": "Device",
+      "name": "BR-RTR-01",
+      "text": "Branch router has the documented WAN route to Azure."
+    },
+    {
+      "id": "hub",
+      "kind": "Device",
+      "name": "WAN-HUB-01",
+      "text": "WAN hub forwards the documented Azure route to the gateway."
+    },
+    {
+      "id": "gw",
+      "kind": "Device",
+      "name": "AZ-GW-01",
+      "text": "Azure gateway connects the WAN hub to the application VNet."
+    },
+    {
+      "id": "fw",
+      "kind": "Device",
+      "name": "AZ-FW-01",
+      "text": "Azure firewall is a documented security boundary before the application subnet."
+    },
+    {
+      "id": "vnet",
+      "kind": "VNet",
+      "name": "billing-vnet",
+      "text": "Billing VNet contains the application subnet."
+    },
+    {
+      "id": "app",
+      "kind": "Application",
+      "name": "Billing API",
+      "text": "Billing API listens on HTTPS in the application subnet."
+    },
+    {
+      "id": "obs",
+      "kind": "Observation",
+      "name": "Azure scan 09:00",
+      "text": "The latest synthetic Azure scan reports 10.80.6.0/24 in billing-vnet.",
+      "cidr": "10.80.6.0/24"
+    },
+    {
+      "id": "drift",
+      "kind": "Observation",
+      "name": "Azure scan discrepancy",
+      "text": "The scan reports 10.80.7.0/24 without a matching planned allocation.",
+      "cidr": "10.80.7.0/24"
+    },
+    {
+      "id": "c1",
+      "kind": "Commit",
+      "name": "Commit 101",
+      "text": "The branch subnet owner changed to Branch Network Ops during the site handover."
+    },
+    {
+      "id": "c2",
+      "kind": "Commit",
+      "name": "Commit 102",
+      "text": "The billing subnet was reserved for the billing migration."
+    },
+    {
+      "id": "c3",
+      "kind": "Commit",
+      "name": "Commit 103",
+      "text": "The billing subnet state changed from reserved to used after deployment."
+    },
+    {
+      "id": "route",
+      "kind": "Document",
+      "name": "Hybrid routing runbook",
+      "text": "Check the source VRF and effective route before investigating security policy."
+    },
+    {
+      "id": "policy",
+      "kind": "Document",
+      "name": "HTTPS verification runbook",
+      "text": "Check the effective firewall policy and flow logs for TCP 443. A policy match requires current rule evidence."
+    },
+    {
+      "id": "r1",
+      "kind": "Route",
+      "name": "Branch Azure route",
+      "text": "Synthetic documented route from BR-RTR-01 through WAN-HUB-01 toward Azure."
+    },
+    {
+      "id": "r2",
+      "kind": "Route",
+      "name": "Azure billing route",
+      "text": "Synthetic documented route from AZ-GW-01 through AZ-FW-01 to billing-vnet."
+    },
+    {
+      "id": "vrf",
+      "kind": "VRF",
+      "name": "CORP-WAN",
+      "text": "CORP-WAN is the routing domain for the branch subnet."
+    },
+    {
+      "id": "scan",
+      "kind": "Document",
+      "name": "Reconciliation rules",
+      "text": "Compare planned CIDRs with the latest observed Azure ranges. Missing observations alone do not prove a resource was removed."
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "src",
+      "rel": "IN_SITE",
+      "to": "branch"
+    },
+    {
+      "id": "e2",
+      "from": "src",
+      "rel": "OWNED_BY",
+      "to": "team"
+    },
+    {
+      "id": "e3",
+      "from": "root",
+      "rel": "CONTAINS",
+      "to": "src"
+    },
+    {
+      "id": "e4",
+      "from": "wan",
+      "rel": "CONTAINS",
+      "to": "dst"
+    },
+    {
+      "id": "e5",
+      "from": "dst",
+      "rel": "IN_SITE",
+      "to": "azure"
+    },
+    {
+      "id": "e6",
+      "from": "dst",
+      "rel": "OWNED_BY",
+      "to": "cloud"
+    },
+    {
+      "id": "e7",
+      "from": "dst",
+      "rel": "IN_VNET",
+      "to": "vnet"
+    },
+    {
+      "id": "e8",
+      "from": "app",
+      "rel": "USES_SUBNET",
+      "to": "dst"
+    },
+    {
+      "id": "e9",
+      "from": "src",
+      "rel": "GATEWAY_DEVICE",
+      "to": "br"
+    },
+    {
+      "id": "e10",
+      "from": "br",
+      "rel": "DOCUMENTED_NEXT",
+      "to": "hub"
+    },
+    {
+      "id": "e11",
+      "from": "hub",
+      "rel": "DOCUMENTED_NEXT",
+      "to": "gw"
+    },
+    {
+      "id": "e12",
+      "from": "gw",
+      "rel": "DOCUMENTED_NEXT",
+      "to": "fw"
+    },
+    {
+      "id": "e13",
+      "from": "fw",
+      "rel": "DOCUMENTED_NEXT",
+      "to": "vnet"
+    },
+    {
+      "id": "e14",
+      "from": "vnet",
+      "rel": "CONTAINS",
+      "to": "dst"
+    },
+    {
+      "id": "e15",
+      "from": "src",
+      "rel": "IN_VRF",
+      "to": "vrf"
+    },
+    {
+      "id": "e16",
+      "from": "obs",
+      "rel": "OBSERVED",
+      "to": "dst"
+    },
+    {
+      "id": "e17",
+      "from": "drift",
+      "rel": "OBSERVED",
+      "to": "vnet"
+    },
+    {
+      "id": "e18",
+      "from": "c1",
+      "rel": "CHANGED",
+      "to": "src"
+    },
+    {
+      "id": "e19",
+      "from": "c2",
+      "rel": "CHANGED",
+      "to": "dst"
+    },
+    {
+      "id": "e20",
+      "from": "c3",
+      "rel": "CHANGED",
+      "to": "dst"
+    },
+    {
+      "id": "e21",
+      "from": "route",
+      "rel": "DESCRIBES",
+      "to": "r1"
+    },
+    {
+      "id": "e22",
+      "from": "r1",
+      "rel": "DESCRIBES",
+      "to": "br"
+    },
+    {
+      "id": "e23",
+      "from": "r2",
+      "rel": "DESCRIBES",
+      "to": "gw"
+    },
+    {
+      "id": "e24",
+      "from": "policy",
+      "rel": "DESCRIBES",
+      "to": "fw"
+    },
+    {
+      "id": "e25",
+      "from": "scan",
+      "rel": "DESCRIBES",
+      "to": "drift"
+    }
+  ],
+  "questions": [
+    {
+      "question": "Who owns 172.20.4.37?",
+      "gold": [
+        "src",
+        "team"
+      ]
+    },
+    {
+      "question": "Which site contains 172.20.4.37?",
+      "gold": [
+        "src",
+        "branch"
+      ]
+    },
+    {
+      "question": "What changed for 10.80.6.0/24?",
+      "gold": [
+        "c2",
+        "c3",
+        "dst"
+      ]
+    },
+    {
+      "question": "What discrepancy did the Azure scan report?",
+      "gold": [
+        "drift",
+        "scan"
+      ]
+    },
+    {
+      "question": "What is the documented path from BR-RTR-01 to billing-vnet?",
+      "gold": [
+        "br",
+        "hub",
+        "gw",
+        "fw",
+        "vnet"
+      ]
+    },
+    {
+      "question": "Which team owns the subnet used by Billing API?",
+      "gold": [
+        "app",
+        "dst",
+        "cloud"
+      ]
+    },
+    {
+      "question": "Which checks help investigate HTTPS failure?",
+      "gold": [
+        "policy",
+        "route"
+      ]
+    },
+    {
+      "question": "What routing domain contains the branch subnet?",
+      "gold": [
+        "src",
+        "vrf"
+      ]
+    },
+    {
+      "question": "Why did the branch subnet owner change?",
+      "gold": [
+        "c1"
+      ]
+    },
+    {
+      "question": "What does the latest Azure scan say about billing-vnet?",
+      "gold": [
+        "obs",
+        "vnet",
+        "dst"
+      ]
+    }
+  ]
+}

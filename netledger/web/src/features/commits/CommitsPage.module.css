@@ -1,0 +1,46 @@
+/* The commit log: one row per commit; opening a row lists its changes. */
+
+.page { display: grid; gap: var(--space-5); padding-bottom: var(--space-6); }
+.count,
+.muted { color: var(--muted); font-size: var(--size-small); }
+.problem { color: var(--danger); }
+
+.list { display: grid; }
+.commit { border-bottom: 1px solid var(--line); }
+
+.head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 2px var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-2);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  transition: background-color var(--t-fast) var(--ease);
+}
+.head:hover { background: var(--tint); }
+.chevron,
+.turned { color: var(--muted); transition: transform var(--t-base) var(--ease); }
+.turned { transform: rotate(90deg); }
+.message { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { grid-column: 2; color: var(--muted); font-size: var(--size-small); }
+.changeCount { grid-column: 3; grid-row: 1 / span 2; color: var(--muted); font-size: var(--size-small); }
+
+.changes { display: grid; gap: 2px; padding: 0 var(--space-2) var(--space-3) 40px; }
+.change {
+  display: grid;
+  grid-template-columns: 96px auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 6px 0;
+}
+.verb {
+  font: var(--label-weight) var(--size-tag)/1 var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-track);
+  color: var(--muted);
+}
+.detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fields { grid-column: 2 / -1; display: grid; gap: 2px; color: var(--muted); font-size: var(--size-small); }

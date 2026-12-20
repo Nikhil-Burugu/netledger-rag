@@ -1,0 +1,91 @@
+/* NetLedger design tokens: every colour, font, size and space the screens use.
+   The values come from MASTER.md: warm paper and ink with one orange, editorial headlines,
+   mono readouts, soft rounded shapes. Change a value here and every screen follows.
+   light-dark(daylight, dark) picks the right colour for the current theme. */
+
+:root {
+  color-scheme: light dark; /* follow the Windows setting */
+
+  /* Colours: light-dark(daylight, dark) */
+  --ground: light-dark(#F2EFE9, #121110);    /* page background: warm paper */
+  --surface: light-dark(#FBF9F5, #1B1A18);   /* panels and tables */
+  --frame: light-dark(#E4DED3, #2E2B27);     /* soft edge around panels */
+  --line: light-dark(#EAE5DC, #262421);      /* hairline between table rows */
+  --border: light-dark(#8C8478, #6F685F);    /* inputs, outlines, free space */
+  --ink: light-dark(#1E1E1E, #F2EFE9);       /* text, primary buttons */
+  --muted: light-dark(#6A635A, #A69E93);     /* secondary text, readouts */
+  --steel: light-dark(#57514A, #9C948A);     /* used space, billed cost */
+  --signal: light-dark(#1E1E1E, #F2EFE9);    /* live things, selection and hover edges: ink */
+  --mine: light-dark(#C2410C, #FF8A4C);      /* yours and not committed, focus: deep orange */
+  --mine-soft: light-dark(#FDEBDD, #2B1D14); /* background of pending rows */
+  --accent: light-dark(#FF5C00, #FF6A1A);    /* the one bright orange: the commit button */
+  --accent-ink: #1E1E1E;                     /* text on the bright orange */
+  --ok: light-dark(#1F7A4D, #4CC38A);
+  --warn: light-dark(#9A5B00, #F2B544);
+  --danger: light-dark(#B4234A, #FF6F91);    /* crimson, so it never reads as the orange */
+
+  /* Effects built from the colours */
+  --signal-edge: light-dark(rgba(30, 30, 30, 0.45), rgba(242, 239, 233, 0.5));
+  --signal-glow: transparent; /* this look has no glow */
+  --hatch: light-dark(rgba(30, 30, 30, 0.25), rgba(242, 239, 233, 0.28));
+  --tint: light-dark(rgba(30, 30, 30, 0.045), rgba(242, 239, 233, 0.06));
+  --glass: light-dark(rgba(251, 249, 245, 0.78), rgba(27, 26, 24, 0.78));
+  --glass-edge: light-dark(rgba(30, 30, 30, 0.08), rgba(242, 239, 233, 0.1));
+  --shadow-color: light-dark(rgba(60, 45, 30, 0.14), rgba(0, 0, 0, 0.55));
+  --shadow-soft: light-dark(rgba(60, 45, 30, 0.06), rgba(0, 0, 0, 0.3));
+  --shadow-float: 0 24px 60px var(--shadow-color), 0 4px 12px var(--shadow-soft);
+  --shadow-panel: 0 1px 2px var(--shadow-soft), 0 12px 32px var(--shadow-soft);
+  --glow-live: 0 0 0 1px var(--signal-edge);
+  --backdrop: light-dark(rgba(30, 25, 20, 0.25), rgba(0, 0, 0, 0.55)); /* dims the page behind a dialog */
+  --press: rgba(0, 0, 0, 0.18); /* the darker inner edge of a pressed commit button */
+  --glass-blur: blur(16px) saturate(140%);
+
+  /* Fonts */
+  --font-display: "Magra", "Inter Variable", "Segoe UI", system-ui, sans-serif; /* titles and big numbers */
+  --font-serif: "Instrument Serif", Georgia, serif;                              /* the odd italic word */
+  --font-label: "DM Mono", Consolas, ui-monospace, monospace;                    /* small capital labels */
+  --font-addr: "DM Mono", Consolas, ui-monospace, monospace;                     /* IPs, CIDRs, MACs */
+  --font-text: "Inter Variable", "Segoe UI", system-ui, sans-serif;              /* text, tables, buttons */
+  --label-track: 0.08em;
+  --label-weight: 500;
+  --display-track: -0.03em; /* headlines sit tight */
+
+  /* Type sizes */
+  --size-tag: 10px; /* state labels and small tags */
+  --size-label: 11px;
+  --size-button: 14px;
+  --size-small: 12px;
+  --size-addr: 13px;
+  --size-body: 14px;
+  --size-section: 24px;
+  --size-title: 44px;
+  --size-big: 40px;
+  --size-hero: 56px;
+
+  /* Space (4 px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --row: 38px;
+
+  /* Corners */
+  --r-segment: 4px;
+  --r-control: 12px;
+  --r-panel: 24px;
+  --r-float: 28px;
+  --r-pill: 999px; /* buttons, tabs, chips and tags */
+
+  /* Everyday motion (the rest is in motion.ts) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 120ms;
+  --t-base: 180ms;
+}
+
+/* The theme switch overrides the Windows setting */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

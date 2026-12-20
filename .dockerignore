@@ -1,0 +1,13 @@
+.git
+.env
+**/.env*
+**/*.env
+**/*.key
+**/*.pem
+.venv
+tmp
+netledger
+reports
+**/__pycache__
+**/*.pyc
+**/target

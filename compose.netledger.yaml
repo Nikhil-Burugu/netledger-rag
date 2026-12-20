@@ -1,0 +1,36 @@
+services:
+  ipam-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: netledger_week2
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: local-week2-only
+    volumes:
+      - week2-ipam:/var/lib/postgresql/data
+    networks: [ipam-private]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "demo", "-d", "netledger_week2"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+  netledger:
+    build: ./netledger
+    depends_on:
+      ipam-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8081:8081"
+    networks: [default, ipam-private]
+    environment:
+      NETLEDGER_LISTEN: "0.0.0.0:8081"
+      NETLEDGER_AUTHOR: Week 2 demo
+      NETLEDGER_DB_HOST: ipam-db
+      NETLEDGER_DB_NAME: netledger_week2
+      NETLEDGER_DB_USER: demo
+      NETLEDGER_DB_PASSWORD: local-week2-only
+      INTELLIGENCE_URL: http://api:8000
+networks:
+  ipam-private:
+    internal: true
+volumes:
+  week2-ipam:

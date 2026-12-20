@@ -1,0 +1,23 @@
+/* The pending-changes bar: a glass strip floating at the bottom of the page. */
+
+.bar {
+  position: sticky;
+  bottom: var(--space-4);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 auto;
+  width: min(720px, 100%);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-6);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-pill);
+  box-shadow: var(--shadow-float);
+}
+
+.text { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); min-width: 0; }
+.count { color: var(--mine); font-weight: 600; }
+.muted { color: var(--muted); font-size: var(--size-small); }

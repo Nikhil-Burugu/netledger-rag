@@ -1,0 +1,11 @@
+# Explicit opt-in. Compose mounts the project file as a secret in application containers only.
+services:
+  api: &hosted
+    environment:
+      RAG_PROFILE: cloud
+      RAG_SECRETS_FILE: /run/secrets/integrations
+    secrets: [integrations]
+  seed: *hosted
+secrets:
+  integrations:
+    file: ./.env

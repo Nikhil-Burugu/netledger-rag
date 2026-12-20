@@ -1,0 +1,32 @@
+/* A floating dialog: a glass panel near the top of a dimmed page. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding-top: 14vh;
+  background: var(--backdrop);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  max-height: 76vh;
+  overflow: auto;
+  padding: var(--space-5);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-float);
+  box-shadow: var(--shadow-float);
+  color: var(--ink);
+}
+
+.title {
+  font: 700 24px/1.1 var(--font-display);
+  letter-spacing: var(--display-track);
+}

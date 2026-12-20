@@ -1,0 +1,52 @@
+/* Shared form parts for dialogs: labelled fields, hints, errors and the button row. */
+
+.form { display: grid; gap: var(--space-4); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.field { display: grid; align-content: start; gap: 6px; min-width: 0; } /* stays at the top when the field beside it is taller */
+
+.input {
+  height: 40px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.input:hover:not(:disabled) { border-color: var(--signal-edge); }
+.input:focus-visible { outline: 2px solid var(--mine); outline-offset: 1px; border-color: var(--mine); }
+.mono { font-family: var(--font-addr); font-size: var(--size-addr); }
+
+.hint { color: var(--muted); font-size: var(--size-small); }
+.error { color: var(--danger); font-size: var(--size-small); }
+
+.list {
+  display: grid;
+  max-height: 180px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--surface);
+}
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.list li:last-child { border-bottom: 0; }
+.pendingItem { background: var(--mine-soft); }
+
+/* A list you pick from, such as the free blocks when carving: the whole row is the click target */
+.choices { max-height: 240px; }
+.choices li:has(.choice) { padding: 0; }
+.choice { display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; padding: 7px 10px; cursor: pointer; }
+.choice:hover { background: var(--tint); }
+.choice input { margin: 0; accent-color: var(--mine); }
+.choice .hint { margin-left: auto; }
+.errorItem { box-shadow: inset 2px 0 0 var(--danger); color: var(--danger); }
+
+.actions { display: flex; justify-content: flex-end; gap: var(--space-2); }

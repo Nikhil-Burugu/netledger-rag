@@ -1,0 +1,98 @@
+/* The block tree: one 36 px row per block, thin lines between rows, brackets on the selected one. */
+
+/* On narrow screens the tree scrolls sideways inside its panel instead of widening the page */
+.tree { display: grid; min-width: 0; overflow-x: auto; }
+
+.head,
+.row {
+  min-width: 540px;
+  display: grid;
+  grid-template-columns: minmax(210px, 1.3fr) minmax(0, 1.4fr) minmax(0, 0.9fr) 84px 104px 84px;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 0 var(--space-3);
+}
+
+.head {
+  height: 28px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: var(--label-weight) var(--size-label)/1 var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-track);
+}
+
+.row {
+  position: relative;
+  min-height: var(--row);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background-color var(--t-base) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.row:hover { background: var(--tint); box-shadow: inset 2px 0 0 var(--signal); }
+.row:active { background: var(--line); }
+.row:focus-visible { outline: 2px solid var(--mine); outline-offset: -2px; }
+.pending { background: var(--mine-soft); }
+.removing { background: var(--mine-soft); }
+.removing .block,
+.removing .name { color: var(--muted); text-decoration: line-through; }
+
+.block {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: var(--size-addr);
+}
+
+.chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--muted);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.chevron:hover { background: var(--tint); color: var(--ink); }
+.chevron svg { transition: transform var(--t-base) var(--ease); }
+.open { transform: rotate(90deg); }
+.chevronSpace { flex: none; width: 20px; }
+
+/* Select mode: the row takes the click, so the checkbox only shows the state */
+.check { flex: none; width: 14px; height: 14px; margin: 0 var(--space-1) 0 0; accent-color: var(--mine); pointer-events: none; }
+
+.name,
+.siteText { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.siteText { color: var(--muted); }
+.right { text-align: right; }
+
+.carved { display: flex; align-items: center; gap: var(--space-2); }
+.track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: var(--r-segment);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--steel);
+  transform-origin: left;
+  transition: transform var(--t-base) var(--ease);
+}
+.percent { width: 34px; text-align: right; color: var(--muted); font-size: var(--size-small); }
+
+/* The site also shows in the selected-block panel, so narrower screens drop the column */
+@media (max-width: 1600px) {
+  .head,
+  .row { grid-template-columns: minmax(210px, 1.3fr) minmax(0, 1.4fr) 84px 104px 84px; }
+  .site { display: none; }
+}

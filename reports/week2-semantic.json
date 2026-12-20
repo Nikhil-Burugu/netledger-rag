@@ -1,0 +1,327 @@
+{
+  "embedding": "mistral-embed",
+  "graph": "Neo4j Aura",
+  "vectors": "Pinecone",
+  "metric": "Recall@5",
+  "dataset": "synthetic",
+  "mean_graph_recall_at_5": 0.7466666666666667,
+  "mean_vector_recall_at_5": 0.8566666666666667,
+  "mean_hybrid_recall_at_5": 1.0,
+  "queries": [
+    {
+      "question": "Who owns 172.20.4.37?",
+      "gold": [
+        "src",
+        "team"
+      ],
+      "graph": [
+        "src",
+        "team",
+        "br",
+        "branch",
+        "c1"
+      ],
+      "vector": [
+        "root",
+        "src",
+        "team",
+        "c1",
+        "cloud"
+      ],
+      "hybrid": [
+        "src",
+        "team",
+        "branch",
+        "c1",
+        "root"
+      ],
+      "graph_recall_at_5": 1.0,
+      "vector_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "Which site contains 172.20.4.37?",
+      "gold": [
+        "branch",
+        "src"
+      ],
+      "graph": [
+        "src",
+        "c1",
+        "br",
+        "branch",
+        "root"
+      ],
+      "vector": [
+        "src",
+        "root",
+        "vnet",
+        "c1",
+        "policy"
+      ],
+      "hybrid": [
+        "src",
+        "team",
+        "branch",
+        "c1",
+        "root"
+      ],
+      "graph_recall_at_5": 1.0,
+      "vector_recall_at_5": 0.5,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "What changed for 10.80.6.0/24?",
+      "gold": [
+        "c2",
+        "c3",
+        "dst"
+      ],
+      "graph": [
+        "dst",
+        "obs",
+        "c3",
+        "app",
+        "azure"
+      ],
+      "vector": [
+        "dst",
+        "wan",
+        "c3",
+        "c1",
+        "c2"
+      ],
+      "hybrid": [
+        "dst",
+        "cloud",
+        "azure",
+        "c2",
+        "c3"
+      ],
+      "graph_recall_at_5": 0.6666666666666666,
+      "vector_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "What discrepancy did the Azure scan report?",
+      "gold": [
+        "drift",
+        "scan"
+      ],
+      "graph": [
+        "obs",
+        "dst",
+        "azure",
+        "cloud",
+        "wan"
+      ],
+      "vector": [
+        "drift",
+        "obs",
+        "scan",
+        "fw",
+        "dst"
+      ],
+      "hybrid": [
+        "drift",
+        "scan",
+        "vnet",
+        "obs",
+        "dst"
+      ],
+      "graph_recall_at_5": 0.0,
+      "vector_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "What is the documented path from BR-RTR-01 to billing-vnet?",
+      "gold": [
+        "br",
+        "fw",
+        "gw",
+        "hub",
+        "vnet"
+      ],
+      "graph": [
+        "br",
+        "vnet",
+        "r1",
+        "fw",
+        "hub"
+      ],
+      "vector": [
+        "r2",
+        "br",
+        "vnet",
+        "r1",
+        "c2"
+      ],
+      "hybrid": [
+        "br",
+        "hub",
+        "gw",
+        "fw",
+        "vnet"
+      ],
+      "graph_recall_at_5": 0.8,
+      "vector_recall_at_5": 0.4,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "Which team owns the subnet used by Billing API?",
+      "gold": [
+        "app",
+        "cloud",
+        "dst"
+      ],
+      "graph": [
+        "app",
+        "dst",
+        "c3",
+        "c2",
+        "cloud"
+      ],
+      "vector": [
+        "app",
+        "c2",
+        "dst",
+        "c3",
+        "vnet"
+      ],
+      "hybrid": [
+        "app",
+        "dst",
+        "cloud",
+        "c2",
+        "c3"
+      ],
+      "graph_recall_at_5": 1.0,
+      "vector_recall_at_5": 0.6666666666666666,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "Which checks help investigate HTTPS failure?",
+      "gold": [
+        "policy",
+        "route"
+      ],
+      "graph": [
+        "app",
+        "dst",
+        "azure",
+        "c2",
+        "c3"
+      ],
+      "vector": [
+        "policy",
+        "route",
+        "app",
+        "c1",
+        "c3"
+      ],
+      "hybrid": [
+        "policy",
+        "route",
+        "app",
+        "c3",
+        "dst"
+      ],
+      "graph_recall_at_5": 0.0,
+      "vector_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "What routing domain contains the branch subnet?",
+      "gold": [
+        "src",
+        "vrf"
+      ],
+      "graph": [
+        "vrf",
+        "src",
+        "c1",
+        "br",
+        "branch"
+      ],
+      "vector": [
+        "vrf",
+        "c1",
+        "src",
+        "team",
+        "vnet"
+      ],
+      "hybrid": [
+        "vrf",
+        "src",
+        "c1",
+        "br",
+        "team"
+      ],
+      "graph_recall_at_5": 1.0,
+      "vector_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "Why did the branch subnet owner change?",
+      "gold": [
+        "c1"
+      ],
+      "graph": [
+        "c1",
+        "src",
+        "vrf",
+        "br",
+        "branch"
+      ],
+      "vector": [
+        "c1",
+        "team",
+        "c3",
+        "src",
+        "c2"
+      ],
+      "hybrid": [
+        "c1",
+        "src",
+        "team",
+        "vrf",
+        "c3"
+      ],
+      "graph_recall_at_5": 1.0,
+      "vector_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 1.0
+    },
+    {
+      "question": "What does the latest Azure scan say about billing-vnet?",
+      "gold": [
+        "dst",
+        "obs",
+        "vnet"
+      ],
+      "graph": [
+        "vnet",
+        "drift",
+        "dst",
+        "fw",
+        "obs"
+      ],
+      "vector": [
+        "obs",
+        "dst",
+        "r2",
+        "vnet",
+        "drift"
+      ],
+      "hybrid": [
+        "vnet",
+        "drift",
+        "scan",
+        "obs",
+        "dst"
+      ],
+      "graph_recall_at_5": 1.0,
+      "vector_recall_at_5": 1.0,
+      "hybrid_recall_at_5": 1.0
+    }
+  ]
+}

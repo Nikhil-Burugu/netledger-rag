@@ -1,0 +1,26 @@
+/* A panel: a soft rounded card on the paper, with a headline-style title. */
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--frame);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  font: 700 21px/1.15 var(--font-display);
+  letter-spacing: var(--display-track);
+}

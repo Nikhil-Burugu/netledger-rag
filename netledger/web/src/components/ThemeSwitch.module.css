@@ -1,0 +1,25 @@
+/* The three-way theme switch as a small pill: Follow Windows, Daylight, Dark. */
+
+.switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--frame);
+  border-radius: var(--r-pill);
+  background: var(--ground);
+}
+
+.option {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.option:hover { background: var(--tint); color: var(--ink); }
+.option[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.option:focus-visible { outline-offset: -2px; }

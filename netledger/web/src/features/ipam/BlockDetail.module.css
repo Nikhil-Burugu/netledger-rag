@@ -1,0 +1,27 @@
+/* The selected-block panel: heading, strip, details in two columns, notes and buttons. */
+
+.heading { display: grid; gap: var(--space-1); }
+.name {
+  font: 700 var(--size-section)/1.1 var(--font-display);
+  letter-spacing: var(--display-track);
+}
+.cidr { font-size: 15px; color: var(--muted); }
+.description { color: var(--muted); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+.facts div { display: grid; gap: 2px; min-width: 0; }
+.facts dd { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.note {
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid var(--mine);
+  background: var(--mine-soft);
+  border-radius: var(--r-control);
+  font-size: var(--size-small);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

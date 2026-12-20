@@ -1,0 +1,36 @@
+/* Tabs as a pill switch: the white pill slides across to the tab you pick. */
+
+.tabs {
+  display: inline-flex;
+  justify-self: start;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--frame);
+  border-radius: var(--r-pill);
+  background: var(--ground);
+}
+
+.tab {
+  position: relative;
+  z-index: 0;
+  height: 34px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  font: 500 var(--size-button)/1 var(--font-text);
+  transition: color var(--t-fast) var(--ease);
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--ink); }
+
+/* The sliding piece: here a pill behind the active tab's lettering */
+.underline {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: 0 1px 2px var(--shadow-soft), 0 4px 12px var(--shadow-soft);
+}

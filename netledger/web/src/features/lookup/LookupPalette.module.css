@@ -1,0 +1,99 @@
+/* The Ctrl+K lookup: a glass panel near the top of a dimmed page. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding-top: 12vh;
+  background: var(--backdrop);
+}
+
+.panel {
+  width: min(600px, calc(100vw - 32px));
+  overflow: hidden;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--r-float);
+  box-shadow: var(--shadow-float);
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--glass-edge);
+  color: var(--muted);
+}
+/* While the box has focus, a 2 px violet line runs under it (instead of a ring around it) */
+.inputRow:focus-within { box-shadow: inset 0 -2px 0 var(--mine); }
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 400 16px/1 var(--font-addr);
+}
+.input::placeholder { color: var(--muted); font-family: var(--font-text); }
+
+.kbd {
+  font: 400 var(--size-small)/1 var(--font-text);
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--r-control);
+}
+
+.results { max-height: 50vh; overflow: auto; padding: var(--space-2); }
+.path,
+.list { display: grid; gap: 2px; }
+
+.step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 8px 10px;
+  border-radius: var(--r-control);
+  cursor: pointer;
+}
+.path .step:not(:first-child) > :first-child::before {
+  content: "\203A";
+  margin-right: 8px;
+  color: var(--muted);
+  font-family: var(--font-text);
+}
+.active { background: var(--mine-soft); }
+.what { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.active .what { color: var(--ink); }
+.host { cursor: default; }
+.hostText { color: var(--ink); }
+
+.message { padding: var(--space-3) var(--space-2); color: var(--muted); }
+.examples { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 var(--space-2) var(--space-2); }
+.example {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 var(--size-addr)/1 var(--font-addr);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.example:hover { border-color: var(--signal-edge); }
+
+.footer {
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--glass-edge);
+  color: var(--muted);
+  font-size: var(--size-small);
+}

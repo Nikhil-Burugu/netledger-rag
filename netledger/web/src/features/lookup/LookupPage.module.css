@@ -1,0 +1,73 @@
+/* The Lookup screen: the search row (the box, then the Site and VLAN type filters), and the results table. */
+
+.page { display: grid; gap: var(--space-5); padding-bottom: var(--space-6); }
+
+/* On a phone the box takes the first line and the two filters share the second */
+.search { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.site { flex: 0 1 180px; }
+.type { flex: 0 1 140px; }
+.site select,
+.type select { height: 40px; }
+
+.box {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--muted);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.box:hover { border-color: var(--signal-edge); }
+/* While the box has focus, a 2 px violet line runs under it, the same as the Ctrl+K lookup */
+.box:focus-within { box-shadow: inset 0 -2px 0 var(--mine); }
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 400 16px/1 var(--font-addr);
+}
+.input::placeholder { color: var(--muted); font-family: var(--font-text); }
+
+.count,
+.message { color: var(--muted); font-size: var(--size-small); }
+.problem { color: var(--danger); }
+.muted { color: var(--muted); }
+
+/* Results: 36 px rows with thin lines between them. A click anywhere on a row opens the block. */
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+
+.table th,
+.table td {
+  height: var(--row);
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table thead th {
+  height: 28px;
+  color: var(--muted);
+  font: var(--label-weight) var(--size-label)/1 var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: var(--label-track);
+}
+
+.table tbody tr { cursor: pointer; transition: background-color var(--t-fast) var(--ease); }
+.table tbody td:first-child { transition: box-shadow var(--t-fast) var(--ease); }
+.table tbody tr:hover { background: var(--tint); }
+.table tbody tr:hover td:first-child { box-shadow: inset 2px 0 0 var(--signal); }
+
+.open { padding: 0; border: 0; background: none; }
