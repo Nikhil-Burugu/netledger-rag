@@ -1,0 +1,6 @@
+id: network_ops
+description: Network operations organization, projects, tools and design decisions
+graph_depth: 2
+top_k: 5
+retrieval: hybrid
+dataset: data/network_ops.json

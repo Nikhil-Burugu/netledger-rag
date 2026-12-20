@@ -1,0 +1,558 @@
+{
+  "description": "Fictional network engineering organization. Each fact is a source-backed evidence passage.",
+  "entities": [
+    {
+      "id": "netops",
+      "name": "Network Operations",
+      "type": "Team",
+      "aliases": []
+    },
+    {
+      "id": "cloudops",
+      "name": "Cloud Operations",
+      "type": "Team",
+      "aliases": []
+    },
+    {
+      "id": "secops",
+      "name": "Security Operations",
+      "type": "Team",
+      "aliases": []
+    },
+    {
+      "id": "maya",
+      "name": "Maya Chen",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "omar",
+      "name": "Omar Patel",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "lena",
+      "name": "Lena Ortiz",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "noah",
+      "name": "Noah Kim",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "priya",
+      "name": "Priya Shah",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "alex",
+      "name": "Alex Rivera",
+      "type": "Person",
+      "aliases": []
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas Migration",
+      "type": "Project",
+      "aliases": []
+    },
+    {
+      "id": "beacon",
+      "name": "Beacon Refresh",
+      "type": "Project",
+      "aliases": []
+    },
+    {
+      "id": "cedar",
+      "name": "Cedar Gateway",
+      "type": "Project",
+      "aliases": []
+    },
+    {
+      "id": "delta",
+      "name": "Delta Monitoring",
+      "type": "Project",
+      "aliases": []
+    },
+    {
+      "id": "bgp",
+      "name": "BGP",
+      "type": "Skill",
+      "aliases": [
+        "Border Gateway Protocol"
+      ]
+    },
+    {
+      "id": "evpn",
+      "name": "EVPN",
+      "type": "Skill",
+      "aliases": []
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "type": "Tool",
+      "aliases": []
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "type": "Tool",
+      "aliases": []
+    },
+    {
+      "id": "panorama",
+      "name": "Panorama",
+      "type": "Tool",
+      "aliases": []
+    },
+    {
+      "id": "tgw",
+      "name": "Transit Gateway",
+      "type": "Tool",
+      "aliases": [
+        "AWS Transit Gateway"
+      ]
+    },
+    {
+      "id": "d1",
+      "name": "Routing Decision",
+      "type": "Decision",
+      "aliases": []
+    },
+    {
+      "id": "d2",
+      "name": "Cloud Connectivity Decision",
+      "type": "Decision",
+      "aliases": []
+    },
+    {
+      "id": "d3",
+      "name": "Firewall Policy Decision",
+      "type": "Decision",
+      "aliases": []
+    },
+    {
+      "id": "d4",
+      "name": "Monitoring Decision",
+      "type": "Decision",
+      "aliases": []
+    },
+    {
+      "id": "r1",
+      "name": "Routing Runbook",
+      "type": "Document",
+      "aliases": []
+    },
+    {
+      "id": "r2",
+      "name": "Cloud Runbook",
+      "type": "Document",
+      "aliases": []
+    },
+    {
+      "id": "r3",
+      "name": "Firewall Runbook",
+      "type": "Document",
+      "aliases": []
+    },
+    {
+      "id": "r4",
+      "name": "Monitoring Runbook",
+      "type": "Document",
+      "aliases": []
+    }
+  ],
+  "facts": [
+    {
+      "id": "f01",
+      "subject": "maya",
+      "relation": "MEMBER_OF",
+      "object": "netops",
+      "text": "Maya Chen works in Network Operations.",
+      "source": "Synthetic network organization records",
+      "section": "Record 1"
+    },
+    {
+      "id": "f02",
+      "subject": "omar",
+      "relation": "MEMBER_OF",
+      "object": "cloudops",
+      "text": "Omar Patel works in Cloud Operations.",
+      "source": "Synthetic network organization records",
+      "section": "Record 2"
+    },
+    {
+      "id": "f03",
+      "subject": "lena",
+      "relation": "MEMBER_OF",
+      "object": "secops",
+      "text": "Lena Ortiz works in Security Operations.",
+      "source": "Synthetic network organization records",
+      "section": "Record 3"
+    },
+    {
+      "id": "f04",
+      "subject": "noah",
+      "relation": "MEMBER_OF",
+      "object": "netops",
+      "text": "Noah Kim works in Network Operations.",
+      "source": "Synthetic network organization records",
+      "section": "Record 4"
+    },
+    {
+      "id": "f05",
+      "subject": "priya",
+      "relation": "MEMBER_OF",
+      "object": "cloudops",
+      "text": "Priya Shah works in Cloud Operations.",
+      "source": "Synthetic network organization records",
+      "section": "Record 5"
+    },
+    {
+      "id": "f06",
+      "subject": "alex",
+      "relation": "MEMBER_OF",
+      "object": "secops",
+      "text": "Alex Rivera works in Security Operations.",
+      "source": "Synthetic network organization records",
+      "section": "Record 6"
+    },
+    {
+      "id": "f07",
+      "subject": "maya",
+      "relation": "LEADS",
+      "object": "atlas",
+      "text": "Maya Chen leads Atlas Migration.",
+      "source": "Synthetic network organization records",
+      "section": "Record 7"
+    },
+    {
+      "id": "f08",
+      "subject": "omar",
+      "relation": "LEADS",
+      "object": "cedar",
+      "text": "Omar Patel leads Cedar Gateway.",
+      "source": "Synthetic network organization records",
+      "section": "Record 8"
+    },
+    {
+      "id": "f09",
+      "subject": "noah",
+      "relation": "LEADS",
+      "object": "beacon",
+      "text": "Noah Kim leads Beacon Refresh.",
+      "source": "Synthetic network organization records",
+      "section": "Record 9"
+    },
+    {
+      "id": "f10",
+      "subject": "priya",
+      "relation": "LEADS",
+      "object": "delta",
+      "text": "Priya Shah leads Delta Monitoring.",
+      "source": "Synthetic network organization records",
+      "section": "Record 10"
+    },
+    {
+      "id": "f11",
+      "subject": "atlas",
+      "relation": "USES",
+      "object": "bgp",
+      "text": "Atlas Migration uses BGP for inter-site routing.",
+      "source": "Synthetic network organization records",
+      "section": "Record 11"
+    },
+    {
+      "id": "f12",
+      "subject": "beacon",
+      "relation": "USES",
+      "object": "evpn",
+      "text": "Beacon Refresh uses EVPN for fabric overlays.",
+      "source": "Synthetic network organization records",
+      "section": "Record 12"
+    },
+    {
+      "id": "f13",
+      "subject": "cedar",
+      "relation": "USES",
+      "object": "tgw",
+      "text": "Cedar Gateway uses Transit Gateway for cloud connectivity.",
+      "source": "Synthetic network organization records",
+      "section": "Record 13"
+    },
+    {
+      "id": "f14",
+      "subject": "cedar",
+      "relation": "USES",
+      "object": "terraform",
+      "text": "Cedar Gateway provisions infrastructure with Terraform.",
+      "source": "Synthetic network organization records",
+      "section": "Record 14"
+    },
+    {
+      "id": "f15",
+      "subject": "delta",
+      "relation": "USES",
+      "object": "grafana",
+      "text": "Delta Monitoring uses Grafana dashboards.",
+      "source": "Synthetic network organization records",
+      "section": "Record 15"
+    },
+    {
+      "id": "f16",
+      "subject": "lena",
+      "relation": "USES",
+      "object": "panorama",
+      "text": "Lena Ortiz manages firewall policy using Panorama.",
+      "source": "Synthetic network organization records",
+      "section": "Record 16"
+    },
+    {
+      "id": "f17",
+      "subject": "alex",
+      "relation": "USES",
+      "object": "panorama",
+      "text": "Alex Rivera reviews firewall policy in Panorama.",
+      "source": "Synthetic network organization records",
+      "section": "Record 17"
+    },
+    {
+      "id": "f18",
+      "subject": "maya",
+      "relation": "SKILLED_IN",
+      "object": "bgp",
+      "text": "Maya Chen has expertise in BGP.",
+      "source": "Synthetic network organization records",
+      "section": "Record 18"
+    },
+    {
+      "id": "f19",
+      "subject": "noah",
+      "relation": "SKILLED_IN",
+      "object": "evpn",
+      "text": "Noah Kim has expertise in EVPN.",
+      "source": "Synthetic network organization records",
+      "section": "Record 19"
+    },
+    {
+      "id": "f20",
+      "subject": "omar",
+      "relation": "SKILLED_IN",
+      "object": "terraform",
+      "text": "Omar Patel has expertise in Terraform.",
+      "source": "Synthetic network organization records",
+      "section": "Record 20"
+    },
+    {
+      "id": "f21",
+      "subject": "netops",
+      "relation": "OWNS",
+      "object": "atlas",
+      "text": "Network Operations owns Atlas Migration.",
+      "source": "Synthetic network organization records",
+      "section": "Record 21"
+    },
+    {
+      "id": "f22",
+      "subject": "netops",
+      "relation": "OWNS",
+      "object": "beacon",
+      "text": "Network Operations owns Beacon Refresh.",
+      "source": "Synthetic network organization records",
+      "section": "Record 22"
+    },
+    {
+      "id": "f23",
+      "subject": "cloudops",
+      "relation": "OWNS",
+      "object": "cedar",
+      "text": "Cloud Operations owns Cedar Gateway.",
+      "source": "Synthetic network organization records",
+      "section": "Record 23"
+    },
+    {
+      "id": "f24",
+      "subject": "cloudops",
+      "relation": "OWNS",
+      "object": "delta",
+      "text": "Cloud Operations owns Delta Monitoring.",
+      "source": "Synthetic network organization records",
+      "section": "Record 24"
+    },
+    {
+      "id": "f25",
+      "subject": "secops",
+      "relation": "APPROVES",
+      "object": "d3",
+      "text": "Security Operations approves the Firewall Policy Decision.",
+      "source": "Synthetic network organization records",
+      "section": "Record 25"
+    },
+    {
+      "id": "f26",
+      "subject": "d1",
+      "relation": "GOVERNS",
+      "object": "atlas",
+      "text": "The Routing Decision specifies BGP for Atlas Migration.",
+      "source": "Synthetic network organization records",
+      "section": "Record 26"
+    },
+    {
+      "id": "f27",
+      "subject": "d2",
+      "relation": "GOVERNS",
+      "object": "cedar",
+      "text": "The Cloud Connectivity Decision selects Transit Gateway for Cedar Gateway.",
+      "source": "Synthetic network organization records",
+      "section": "Record 27"
+    },
+    {
+      "id": "f28",
+      "subject": "d3",
+      "relation": "GOVERNS",
+      "object": "panorama",
+      "text": "The Firewall Policy Decision requires policy review in Panorama.",
+      "source": "Synthetic network organization records",
+      "section": "Record 28"
+    },
+    {
+      "id": "f29",
+      "subject": "d4",
+      "relation": "GOVERNS",
+      "object": "delta",
+      "text": "The Monitoring Decision selects Grafana for Delta Monitoring.",
+      "source": "Synthetic network organization records",
+      "section": "Record 29"
+    },
+    {
+      "id": "f30",
+      "subject": "r1",
+      "relation": "DOCUMENTS",
+      "object": "atlas",
+      "text": "The Routing Runbook documents Atlas Migration routing checks.",
+      "source": "Synthetic network organization records",
+      "section": "Record 30"
+    },
+    {
+      "id": "f31",
+      "subject": "r2",
+      "relation": "DOCUMENTS",
+      "object": "cedar",
+      "text": "The Cloud Runbook documents Cedar Gateway connectivity checks.",
+      "source": "Synthetic network organization records",
+      "section": "Record 31"
+    },
+    {
+      "id": "f32",
+      "subject": "r3",
+      "relation": "DOCUMENTS",
+      "object": "d3",
+      "text": "The Firewall Runbook documents the Firewall Policy Decision review process.",
+      "source": "Synthetic network organization records",
+      "section": "Record 32"
+    },
+    {
+      "id": "f33",
+      "subject": "r4",
+      "relation": "DOCUMENTS",
+      "object": "delta",
+      "text": "The Monitoring Runbook documents Delta Monitoring alert checks.",
+      "source": "Synthetic network organization records",
+      "section": "Record 33"
+    },
+    {
+      "id": "f34",
+      "subject": "lena",
+      "relation": "APPROVES",
+      "object": "d3",
+      "text": "Lena Ortiz approves the Firewall Policy Decision for Security Operations.",
+      "source": "Synthetic network organization records",
+      "section": "Record 34"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Which team owns the project led by Maya Chen?",
+      "gold": [
+        "f07",
+        "f21"
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Which team owns Cedar Gateway and who leads it?",
+      "gold": [
+        "f08",
+        "f23"
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "Which technology does the project led by Noah Kim use?",
+      "gold": [
+        "f09",
+        "f12"
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Which runbook documents the project led by Priya Shah?",
+      "gold": [
+        "f10",
+        "f33"
+      ]
+    },
+    {
+      "id": "q5",
+      "question": "Which tool is selected by the Cloud Connectivity Decision?",
+      "gold": [
+        "f27"
+      ]
+    },
+    {
+      "id": "q6",
+      "question": "Who in Security Operations approves the Firewall Policy Decision?",
+      "gold": [
+        "f03",
+        "f34"
+      ]
+    },
+    {
+      "id": "q7",
+      "question": "Which project uses Terraform and who leads it?",
+      "gold": [
+        "f14",
+        "f08"
+      ]
+    },
+    {
+      "id": "q8",
+      "question": "Which decision governs Atlas Migration and what protocol does it specify?",
+      "gold": [
+        "f26",
+        "f11"
+      ]
+    },
+    {
+      "id": "q9",
+      "question": "What does the Monitoring Runbook document?",
+      "gold": [
+        "f33"
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "Who has expertise in BGP?",
+      "gold": [
+        "f18"
+      ]
+    }
+  ]
+}
