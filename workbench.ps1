@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('start','build','check','graph-check','doctor','seed','test','smoke','evaluate','stop','mcp')]
+    [ValidateSet('start','build','check','graph-check','doctor','seed','test','smoke','evaluate','evaluate-baseline','stop','mcp')]
     [string]$Action = 'start',
     [switch]$Cloud
 )
@@ -45,18 +45,22 @@ try {
             for ($attempt = 1; $attempt -le 90; $attempt++) {
                 try {
                     $health = Invoke-RestMethod -Uri 'http://127.0.0.1:8081/api/intelligence/health' -TimeoutSec 3
-                    if ($health.status -eq 'ok') { break }
+                    if ($health.status -eq 'ok') {
+                        $state = Invoke-RestMethod -Uri 'http://127.0.0.1:8081/api/intelligence/sync' -TimeoutSec 3
+                        if (-not $state.stale) { break }
+                    }
                 } catch {
                     if ($attempt -eq 90) { throw 'NetLedger could not reach Intelligence.' }
                 }
                 Start-Sleep -Seconds 1
             }
-            if ($health.status -ne 'ok') { throw 'Intelligence did not become ready.' }
+            if ($health.status -ne 'ok' -or -not $state -or $state.stale) { throw 'Intelligence did not become ready.' }
             Write-Output 'Open http://127.0.0.1:8081/ipam/intelligence'
         }
         'test' {
             if ($Cloud) { throw 'Run test without -Cloud. The provider tests use mock HTTP.' }
             Invoke-NetLedgerCompose run --rm -T --no-deps api python -m unittest discover -s tests -v
+            Invoke-NetLedgerCompose run --rm -T --no-deps api python tests/worker_recovery.py
             $active = Invoke-RestMethod -Uri 'http://127.0.0.1:8000/health'
             if ($active.profile -eq 'local') {
                 Invoke-NetLedgerCompose exec -T api python tests/smoke_http.py
@@ -65,6 +69,12 @@ try {
             }
         }
         'evaluate' {
+            $name = if ($Cloud) { 'expanded-cloud.json' } else { 'expanded-local.json' }
+            $folder = (New-Item -ItemType Directory -Path 'reports' -Force).FullName
+            Invoke-NetLedgerCompose run --rm -T --no-deps -v "$($folder):/output" api python -m netrag.assessment --output "/output/$name"
+            Write-Output "Saved reports/$name"
+        }
+        'evaluate-baseline' {
             $name = if ($Cloud) { 'cloud-week2.json' } else { 'week2-local.json' }
             $folder = (New-Item -ItemType Directory -Path 'reports' -Force).FullName
             Invoke-NetLedgerCompose run --rm -T --no-deps -v "$($folder):/output" api python -m netrag.cli evaluate --output "/output/$name"

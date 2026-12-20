@@ -23,7 +23,7 @@ def evaluate(data, embed, search=None):
         question, gold = item["question"], set(item["gold"])
         graph = data.graph_search(question)
         vector = search(vectors[i]) if search else data.vector_baseline(question, embed)
-        hybrid = combine(data.investigate(question)["evidence"], graph, vector)
+        hybrid = combine(data.investigate(question)["evidence"], graph, vector, question=question)
         row = {"question": question, "gold": sorted(gold)}
         for name, candidates in (("graph", graph), ("vector", vector), ("hybrid", hybrid)):
             row[name] = [n["id"] for n in candidates]

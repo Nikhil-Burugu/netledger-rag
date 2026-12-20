@@ -162,6 +162,7 @@ export function IntelligencePage() {
         <Link key={id} to={"?view="+id} aria-current={view===id?"page":undefined}>{label}</Link>)}
     </nav>
     <Freshness {...state}/>
+    {state.offline && <p className={styles.warn} role="status">Could not check freshness. The displayed results may be out of date.</p>}
     {state.sync?.stale && <p className={styles.warn} role="status">Changes are pending. Results reflect the last verified version.</p>}
     {view==="graph" ? <GraphView revision={revision}/> : view==="sync" ? <SyncView sync={state.sync}/> : <>
     <section className={styles.composer} aria-label="Investigation">

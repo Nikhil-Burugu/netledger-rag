@@ -79,7 +79,7 @@ export function SyncView({sync}: {sync?: Sync}) {
       <p className="muted">Reconcile checks the current data. Rebuild writes a fresh copy from the committed IPAM records. Both can use cloud credits.</p>
       <div className={s.actions}>
         <Button onClick={()=>run("reconcile")} disabled={busy}><RefreshCw size={14}/>Reconcile now</Button>
-        <Button onClick={()=>run("retry")} disabled={busy||!sync.events.some(e=>["failed","retrying"].includes(e.state))}>Retry</Button>
+        <Button onClick={()=>run("retry")} disabled={busy||(!sync.failed && !sync.events.some(e=>["failed","retrying"].includes(e.state)))}>Retry</Button>
         <Button onClick={()=>setConfirm(true)} disabled={busy || confirm}>Rebuild</Button>
       </div>
       {confirm && <div className={s.actions}>Refresh the inactive copy and publish after verification?
@@ -91,7 +91,7 @@ export function SyncView({sync}: {sync?: Sync}) {
       {sync.events.map(e=><div className={s.job} key={e.id}>
         <span className="addr">#{e.id}</span><span>{e.commit_id ? "Commit "+e.commit_id : e.reason}</span>
         <span className={e.state==="synchronized"?s.ok:s.pending}>{e.state}</span>
-        <span>{e.attempts} attempts</span><time>{new Date(e.created_at).toLocaleString()}</time>
+        <span>{e.attempts} {e.attempts===1?"attempt":"attempts"}</span><time>{new Date(e.created_at).toLocaleString()}</time>
         {e.error && <span className={s.issue}>{e.error}</span>}
       </div>)}
     </Panel>

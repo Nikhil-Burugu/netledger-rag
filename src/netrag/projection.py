@@ -99,7 +99,7 @@ def project(sites, blocks, changes, types, overlay=None):
                              f"Previous owner {before.get('owner') or 'unrecorded'}.", origin="history")
             delta = []
             for field in ("name", "site", "owner", "state", "vlan", "gateway", "description"):
-                if before.get(field) != after.get(field):
+                if (before.get(field) or None) != (after.get(field) or None):
                     delta.append(f"{field} {before.get(field) or 'unset'} → {after.get(field) or 'unset'}")
             message = f"{c['action']} {cidr}. {c['message']}. " + ", ".join(delta)
             commit = add(f"change-{c['id']}", "Commit", f"Commit {c['commit_id']}", message,

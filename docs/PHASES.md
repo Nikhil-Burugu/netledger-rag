@@ -77,7 +77,7 @@ only the allowlisted API paths. The controls never send model credentials to Rea
 ## Phase 7 — Engineering scenarios
 
 The opt-in Week 2 seed applies six ordinary IPAM commits in the dedicated demo
-database. This adds camera, branch voice, South branch, recovery, database and
+database. This adds camera, application, storage, recovery, database and
 Azure West records. A migration marker prevents re-creating intentionally deleted
 examples at every restart. Separate files supply topology, two previous incidents,
 a retired network and guidance. The dashboard distinguishes these from IPAM data.
@@ -88,3 +88,28 @@ The investigation engine resolves IPv6 and longest prefixes, follows owner links
 reverse, searches change reasons and distinguishes current and retired addresses.
 The initial expansion published 34 blocks, 120 nodes, 140 links and 120 vectors.
 Twenty-nine of those records required new embeddings. Audit history will grow.
+
+## Phase 8 — Tests and evaluation
+
+The first full catalog run found unrelated Headquarters voice data, a billing
+incident in voice results and an already planned subnet in the missing list.
+Separate regression cases cover all three. Candidate rankings may contain historical
+items. The merge filters retired and commit search hits on current-state questions.
+The direct change and retirement tools still supply the requested history.
+
+Thirty tests cover the fixture, providers, API, MCP, projection and retrieval.
+The [recovery exercise](../tests/worker_recovery.py) uses PostgreSQL temporary
+tables and fake external services. It reproduces a five-attempt outage, confirms
+the old pointer survives, retries the failed event and resumes an interrupted
+vector batch using the cache. Source parsing failures also enter the retry queue.
+The [mutation exercise](../tests/live_sync.py) ran on the hosted synthetic demo.
+The duplicate transaction rolled back. Creating the child, changing owner and
+parent in one commit, and deleting the test parent took 11.4, 9.4 and 10.4 seconds
+respectively from commit to observed publication. Those are three measurements
+on one machine. Three test commits and their historical records remain. The
+current inventory returned to 34 blocks, with 127 graph nodes and 145 links.
+
+The [expanded assessment](../src/netrag/assessment.py) resolves labels against each
+installation, uses the same ranker as the workflow, checks one unknown IP separately
+and rejects a mid-run publication change. The score measures evidence coverage.
+It does not grade the generated prose. See [the course report](WEEK2-REPORT.md).

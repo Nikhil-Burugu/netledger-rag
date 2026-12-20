@@ -2,7 +2,6 @@
 import json
 import logging
 import time
-from datetime import datetime, timezone
 
 import psycopg
 from psycopg.rows import dict_row
@@ -36,7 +35,8 @@ def published(db, full=False):
 
 
 def status():
-    with connect() as db:
+    with connect() as db, db.transaction():
+        db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
         live = published(db)
         counts = db.execute("""SELECT count(*) AS total, count(*) FILTER
             (WHERE state NOT IN ('synchronized','superseded')) AS outstanding,
@@ -79,8 +79,12 @@ def claim(db, periodic):
                    WHERE state IN ('pending','retrying','failed')
                    RETURNING id,attempts,reason""").fetchall()
         scope = db.execute("SELECT scope FROM sync_identity").fetchone()["scope"].hex
-        overlay = json.loads((ROOT / "data/topology.json").read_text(encoding="utf-8"))
-        data = read_source(db, overlay)
+        try:
+            with db.transaction():  # Savepoint protects the claimed IDs on source errors.
+                overlay = json.loads((ROOT / "data/topology.json").read_text(encoding="utf-8"))
+                data = read_source(db, overlay)
+        except Exception as exc:
+            data = exc
         return rows, current, scope, data
 
 
@@ -106,11 +110,14 @@ def process(db, periodic=False, *, graph_factory=Neo4jStore, vector_writer=stage
         return False
     rows, live, scope, sample = work
     ids = sorted(row["id"] for row in rows)
-    rev = corpus_id(sample)
     force = any(row["reason"] == "rebuild" for row in rows)
     started = time.monotonic()
-    phase = "graph"
+    phase = "source"
     try:
+        if isinstance(sample, Exception):
+            raise sample
+        rev = corpus_id(sample)
+        phase = "graph"
         if live and rev == live["revision"] and not force and consistent(sample, live["slot"]):
             db.execute("""UPDATE sync_outbox SET state='synchronized',finished_at=now(),
                        revision=%s WHERE id=ANY(%s)""", (rev, ids))

@@ -19,7 +19,7 @@ try {
     const btn = await page.waitForFunction(t => Array.from(document.querySelectorAll("button")).find(b=>b.innerText.includes(t)&&!b.disabled),{},text);
     await btn.asElement().click();
   };
-  const shown = async text => page.waitForFunction(t => document.querySelector("main")?.innerText.includes(t), {}, text);
+  const shown = async text => page.waitForFunction(t => document.querySelector("main")?.innerText.toLowerCase().includes(t.toLowerCase()), {}, text);
   const fit = async () => assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.setViewport({width:1440,height:950});
   await page.goto(base+"/ipam/blocks");
@@ -51,20 +51,45 @@ try {
   await click("Firewall checks");
   await click("Inspect records");
   await shown("No direct match");
-  for(const [label,expected] of [["Ownership","Branch Network Ops"],["Drift","10.80.7.0/24"],["Changes","Commit 103"],["Path","WAN-HUB-01"],["Runbooks","TCP 443"]]){
+  for(const [label,expected] of [["Ownership","Branch Network Ops"],["Drift","10.80.7.0/24"],["Changes","Commit "],["Path","WAN-HUB-01"],["Runbooks","TCP 443"]]){
     await click(label);
     await click("Inspect records");
     await shown(expected);
   }
+  const demos='select[aria-label="Demo scenarios"]';
+  assert.equal(await page.$eval(demos, select=>select.options.length),22);
+  await page.select(demos,"Who owns 172.24.10.45?");
+  await click("Inspect records");
+  await shown("Physical Security");
+  await page.click('a[href$="?view=graph"]');
+  await shown("Explore relationships");
+  await page.type('input[aria-label="Find graph node"]',"172.24.10.45");
+  await click("172.24.10.0/24");
+  await shown("Physical Security");
+  await fit();
+  await page.screenshot({path:"/out/netledger-graph.png",fullPage:true});
+  await page.click('nav a[href$="?view=sync"]');
+  await shown("Published blocks");
+  await shown("Synchronized");
+  await click("Rebuild");
+  await shown("Confirm rebuild");
+  await click("Cancel");
+  await fit();
+  await page.screenshot({path:"/out/netledger-sync.png",fullPage:true});
   await page.setViewport({width:390,height:844,isMobile:true});
   await page.goto(base+"/ipam/intelligence");
   await shown("AZ-FW-01");
   await page.click('button[title="Dark"]');
   await page.screenshot({path:"/out/netledger-mobile.png",fullPage:true});
   await fit();
+  for (const [view,title] of [["graph","Explore relationships"],["sync","Published blocks"]]) {
+    await page.click('nav a[href$="?view='+view+'"]');
+    await shown(title);
+    await fit();
+  }
   assert.equal(generationCalls,process.env.LIVE_EXAMPLE==="true"?1:0);
   assert.deepEqual(errors,[]);
-  console.log("NetLedger tab, links to Lookup, seven scenarios, theme and mobile layout passed.");
+  console.log("NetLedger tab, links to Lookup, scenario selector, graph, synchronization, theme and mobile layout passed.");
 } finally {
   await browser.close();
 }

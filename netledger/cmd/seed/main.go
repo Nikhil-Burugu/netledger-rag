@@ -1,6 +1,6 @@
 // Loads made-up sample sites and blocks into an empty NetLedger database, as one commit.
 // Handy for a demo. Run it with: go run ./cmd/seed
-// It does nothing if the database already has blocks, so it never mixes with real data.
+// The integrated Week 2 demo also applies a one-time expansion to its private database.
 package main
 
 import (
@@ -33,6 +33,13 @@ func run() error {
 		return err
 	}
 
+	// An intentionally emptied demo must stay empty on restart.
+	if os.Getenv("NETLEDGER_WEEK2_DEMO") == "true" {
+		var initialized bool
+		if err := db.QueryRow(ctx, "SELECT EXISTS(SELECT 1 FROM demo_migrations WHERE name='expanded-v1')").Scan(&initialized); err != nil || initialized {
+			return err
+		}
+	}
 	var count int
 	if err := db.QueryRow(ctx, `SELECT count(*) FROM blocks`).Scan(&count); err != nil {
 		return err

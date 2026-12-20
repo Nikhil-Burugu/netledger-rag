@@ -37,7 +37,7 @@ def use_aura():
 
 
 class Neo4jStore:
-    """Immutable demo revisions in their own label. No deletes or graph-wide reads."""
+    """Separate fixture revisions and installation-scoped synchronization slots."""
     def __init__(self, sample, slot=None):
         from neo4j import GraphDatabase
         self.sample = sample

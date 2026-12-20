@@ -33,4 +33,4 @@ assert result["investigation"]["hypotheses"]
 assert json.loads(request("/discrepancies"))["observed_without_exact_plan"]
 assert json.loads(request("/changes/dst"))["changes"]
 assert b"NetLedger Intelligence" in request("/")
-print("HTTP, Neo4j vector retrieval, Rust membership and workbench smoke tests passed.")
+print("HTTP, synchronized graph, lexical retrieval, Rust membership and workbench smoke tests passed.")

@@ -19,6 +19,8 @@ class Runtime:
         validate()
         self.store = None
         self.index = None
+        self.slot = publication["slot"] if publication else None
+        self.index_lock = RLock()
         self.trace = None
         self.version = publication["version"] if publication else 0
         self.revision = publication["revision"] if publication else None
@@ -28,10 +30,7 @@ class Runtime:
                 self.store = Neo4jStore(self.data)
                 self.data = self.store.load()
             if hosted():
-                if publication:
-                    from .vector_sync import index_for
-                    self.index = index_for(self.data, publication["slot"])
-                else:
+                if not publication:
                     self.index = Pinecone(self.data)
                     self.index.connect()
                     self.index.verify()
@@ -53,8 +52,16 @@ class Runtime:
         if self.trace:
             self.trace.flush()
 
+    def vector_index(self):
+        # Reading verified IPAM facts must work even if Pinecone is temporarily offline.
+        with self.index_lock:
+            if self.slot and hosted() and self.index is None:
+                from .vector_sync import index_for
+                self.index = index_for(self.data, self.slot)
+            return self.index
+
     def search(self, question):
-        if self.index or self.store:
+        if self.vector_index() or self.store:
             hits = (self.index or self.store).search(self.embed([question])[0])
             if self.version and runtime().version != self.version:
                 raise SetupError("IPAM changed during retrieval. Please retry.")

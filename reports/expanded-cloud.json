@@ -1,0 +1,896 @@
+{
+  "status": "ok",
+  "profile": "cloud",
+  "graph": "Neo4j Aura",
+  "nodes": 127,
+  "links": 145,
+  "embedding": "mistral-embed",
+  "revision": "6ca151c7bde1abfb25328293",
+  "version": 7,
+  "vectors": "Pinecone",
+  "generation": "OpenRouter",
+  "langfuse": true,
+  "dataset": "synthetic",
+  "positive_cases": 20,
+  "verified_abstentions": [
+    "Who owns 192.0.2.50?"
+  ],
+  "complete_contexts": 20,
+  "mean_graph_recall_at_5": 0.8083,
+  "mean_vector_recall_at_5": 0.6917,
+  "mean_hybrid_recall_at_5": 0.9833,
+  "queries": [
+    {
+      "question": "Who owns 172.24.10.45?",
+      "gold": [
+        "block-29",
+        "team-1ecffc6ed0396812"
+      ],
+      "graph": [
+        "block-29",
+        "block-20",
+        "branch",
+        "change-39",
+        "gw-block-29"
+      ],
+      "graph_recall_at_5": 0.5,
+      "graph_missing": [
+        "team-1ecffc6ed0396812"
+      ],
+      "vector": [
+        "gw-block-29",
+        "retired-49",
+        "block-30",
+        "retired-50",
+        "src"
+      ],
+      "vector_recall_at_5": 0.0,
+      "vector_missing": [
+        "block-29",
+        "team-1ecffc6ed0396812"
+      ],
+      "hybrid": [
+        "block-29",
+        "team-1ecffc6ed0396812",
+        "branch",
+        "gw-block-29",
+        "block-20"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "graph",
+      "label": "Camera owner",
+      "direct": [
+        "block-29",
+        "team-1ecffc6ed0396812",
+        "branch"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which network supports surveillance cameras?",
+      "gold": [
+        "block-29"
+      ],
+      "graph": [
+        "archived-lab",
+        "block-26",
+        "block-29",
+        "block-34",
+        "change-22"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "block-29",
+        "type-f78dd8e6016cfa74",
+        "commit-3",
+        "vlan-block-29",
+        "change-39"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "block-29",
+        "block-26",
+        "type-f78dd8e6016cfa74",
+        "block-34",
+        "vlan-block-29"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "Surveillance",
+      "direct": [],
+      "context_missing": []
+    },
+    {
+      "question": "Which subnets belong to Physical Security?",
+      "gold": [
+        "block-29",
+        "team-1ecffc6ed0396812"
+      ],
+      "graph": [
+        "team-1ecffc6ed0396812",
+        "block-29",
+        "change-39",
+        "block-20",
+        "branch"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "team-1ecffc6ed0396812",
+        "change-39",
+        "block-29",
+        "block-18",
+        "vnet"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "block-29",
+        "team-1ecffc6ed0396812",
+        "branch",
+        "block-20",
+        "block-18"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "Team inventory",
+      "direct": [
+        "block-29",
+        "team-1ecffc6ed0396812",
+        "branch"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Why was 172.24.10.0/24 created?",
+      "gold": [
+        "block-29",
+        "change-39"
+      ],
+      "graph": [
+        "block-29",
+        "change-39",
+        "gw-block-29",
+        "block-20",
+        "branch"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "gw-block-29",
+        "block-20",
+        "block-21",
+        "block-22",
+        "block-23"
+      ],
+      "vector_recall_at_5": 0.0,
+      "vector_missing": [
+        "block-29",
+        "change-39"
+      ],
+      "hybrid": [
+        "block-29",
+        "team-1ecffc6ed0396812",
+        "branch",
+        "change-39",
+        "gw-block-29"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "graph",
+      "label": "Change reason",
+      "direct": [
+        "block-29",
+        "team-1ecffc6ed0396812",
+        "branch",
+        "change-39"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which voice networks exist across branch offices?",
+      "gold": [
+        "block-22",
+        "block-24"
+      ],
+      "graph": [
+        "type-87bf2bc08589f0bd",
+        "vlan-block-22",
+        "vlan-block-24",
+        "vlan-block-18",
+        "block-22"
+      ],
+      "graph_recall_at_5": 0.5,
+      "graph_missing": [
+        "block-24"
+      ],
+      "vector": [
+        "team",
+        "vlan-block-22",
+        "block-22",
+        "block-24",
+        "vlan-block-24"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "block-22",
+        "branch",
+        "block-24",
+        "site-7",
+        "vlan-block-22"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "vector",
+      "label": "Voice",
+      "direct": [
+        "block-22",
+        "branch",
+        "block-24",
+        "site-7"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which allocation contains 172.16.4.20?",
+      "gold": [
+        "block-30"
+      ],
+      "graph": [
+        "block-30",
+        "team-38f7b03af39b011a",
+        "block-3",
+        "change-40",
+        "site-2"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "root",
+        "block-30",
+        "block-4",
+        "block-5",
+        "gw-src"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "block-30",
+        "team-38f7b03af39b011a",
+        "site-2",
+        "root",
+        "block-3"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "Longest prefix",
+      "direct": [
+        "block-30",
+        "team-38f7b03af39b011a",
+        "site-2"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Why can't 172.24.2.67 reach 10.80.6.20 over HTTPS?",
+      "gold": [
+        "dst",
+        "fw",
+        "south"
+      ],
+      "graph": [
+        "block-23",
+        "dst",
+        "app",
+        "azure",
+        "block-20"
+      ],
+      "graph_recall_at_5": 0.3333333333333333,
+      "graph_missing": [
+        "fw",
+        "south"
+      ],
+      "vector": [
+        "gw-block-29",
+        "gw-src",
+        "policy",
+        "block-19",
+        "root"
+      ],
+      "vector_recall_at_5": 0.0,
+      "vector_missing": [
+        "dst",
+        "fw",
+        "south"
+      ],
+      "hybrid": [
+        "block-23",
+        "south",
+        "hub",
+        "gw",
+        "fw"
+      ],
+      "hybrid_recall_at_5": 0.6666666666666666,
+      "hybrid_missing": [
+        "dst"
+      ],
+      "winner": "graph",
+      "label": "South to billing",
+      "direct": [
+        "block-23",
+        "south",
+        "hub",
+        "gw",
+        "fw",
+        "vnet",
+        "dst",
+        "site-7",
+        "cloud",
+        "azure",
+        "policy",
+        "route"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Have we previously experienced connectivity issues with billing?",
+      "gold": [
+        "app",
+        "inc-billing"
+      ],
+      "graph": [
+        "app",
+        "block-33",
+        "change-22",
+        "change-43",
+        "dst"
+      ],
+      "graph_recall_at_5": 0.5,
+      "graph_missing": [
+        "inc-billing"
+      ],
+      "vector": [
+        "inc-billing",
+        "app",
+        "r2",
+        "change-43",
+        "vnet"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "inc-billing",
+        "app",
+        "change-43",
+        "block-33",
+        "change-22"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "vector",
+      "label": "Past incident",
+      "direct": [
+        "inc-billing",
+        "app"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which observed Azure allocations are missing from IPAM?",
+      "gold": [
+        "drift"
+      ],
+      "graph": [
+        "scan",
+        "drift",
+        "vnet"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "scan",
+        "drift",
+        "change-21",
+        "wan",
+        "change-22"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "drift",
+        "scan",
+        "vnet",
+        "wan"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "Unplanned range",
+      "direct": [
+        "drift",
+        "scan",
+        "vnet"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "What changed recently in the disaster recovery environment?",
+      "gold": [
+        "block-32",
+        "change-42"
+      ],
+      "graph": [
+        "change-42",
+        "block-32",
+        "block-7",
+        "site-3",
+        "team-f222c0f468e0175f"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "change-42",
+        "archived-lab",
+        "archive-change",
+        "block-32",
+        "commit-2"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "block-32",
+        "team-f222c0f468e0175f",
+        "site-3",
+        "change-42",
+        "archived-lab"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "Recovery history",
+      "direct": [
+        "block-32",
+        "team-f222c0f468e0175f",
+        "site-3",
+        "change-42"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which systems could be affected by maintenance on AZ-GW-01?",
+      "gold": [
+        "app",
+        "dst",
+        "gw"
+      ],
+      "graph": [
+        "gw",
+        "r2",
+        "fw",
+        "hub",
+        "br"
+      ],
+      "graph_recall_at_5": 0.3333333333333333,
+      "graph_missing": [
+        "app",
+        "dst"
+      ],
+      "vector": [
+        "gw",
+        "r2",
+        "fw",
+        "change-44",
+        "change-42"
+      ],
+      "vector_recall_at_5": 0.3333333333333333,
+      "vector_missing": [
+        "app",
+        "dst"
+      ],
+      "hybrid": [
+        "gw",
+        "app",
+        "dst",
+        "fw",
+        "vnet"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "Maintenance",
+      "direct": [
+        "gw",
+        "app",
+        "dst",
+        "fw",
+        "vnet"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "What was 10.91.12.0/24 previously used for and why was it removed?",
+      "gold": [
+        "archive-change",
+        "archived-lab"
+      ],
+      "graph": [
+        "archived-lab",
+        "archive-change"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "retired-49",
+        "archived-lab",
+        "retired-50",
+        "change-50",
+        "change-49"
+      ],
+      "vector_recall_at_5": 0.5,
+      "vector_missing": [
+        "archive-change"
+      ],
+      "hybrid": [
+        "archived-lab",
+        "archive-change",
+        "retired-49",
+        "retired-50",
+        "change-50"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "graph",
+      "label": "Retired subnet",
+      "direct": [
+        "archived-lab",
+        "archive-change"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which allocation contains 2001:db8:100::25?",
+      "gold": [
+        "block-28"
+      ],
+      "graph": [
+        "block-28",
+        "change-36",
+        "block-27",
+        "site-1",
+        "change-35"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "block-27",
+        "block-28",
+        "change-36",
+        "change-35",
+        "retired-49"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "block-28",
+        "site-1",
+        "block-27"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "IPv6",
+      "direct": [
+        "block-28",
+        "site-1"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which networks were introduced during the office expansion?",
+      "gold": [
+        "block-29",
+        "change-39"
+      ],
+      "graph": [
+        "block-29",
+        "change-39",
+        "block-20",
+        "branch",
+        "gw-block-29"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "change-39",
+        "block-18",
+        "block-29",
+        "cloud",
+        "team"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "block-29",
+        "team-1ecffc6ed0396812",
+        "branch",
+        "change-39",
+        "block-18"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "Office expansion",
+      "direct": [
+        "block-29",
+        "team-1ecffc6ed0396812",
+        "branch",
+        "change-39"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which site contains 172.16.18.35?",
+      "gold": [
+        "block-31",
+        "site-2"
+      ],
+      "graph": [
+        "block-31",
+        "block-4",
+        "change-41",
+        "site-2",
+        "team-76ad8e10c9aaf6fa"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "block-5",
+        "block-4",
+        "block-2",
+        "block-6",
+        "block-31"
+      ],
+      "vector_recall_at_5": 0.5,
+      "vector_missing": [
+        "site-2"
+      ],
+      "hybrid": [
+        "block-31",
+        "team-76ad8e10c9aaf6fa",
+        "site-2",
+        "block-4",
+        "block-5"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "graph",
+      "label": "Storage",
+      "direct": [
+        "block-31",
+        "team-76ad8e10c9aaf6fa",
+        "site-2"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Who owns 10.80.8.15?",
+      "gold": [
+        "block-33",
+        "team-76049a170a1c2045"
+      ],
+      "graph": [
+        "block-33",
+        "azure",
+        "change-43",
+        "team-76049a170a1c2045",
+        "wan"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "block-33",
+        "retired-49",
+        "wan",
+        "dst",
+        "retired-50"
+      ],
+      "vector_recall_at_5": 0.5,
+      "vector_missing": [
+        "team-76049a170a1c2045"
+      ],
+      "hybrid": [
+        "block-33",
+        "team-76049a170a1c2045",
+        "azure",
+        "wan",
+        "dst"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "graph",
+      "label": "Azure database",
+      "direct": [
+        "block-33",
+        "team-76049a170a1c2045",
+        "azure"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Who owns 10.90.10.50?",
+      "gold": [
+        "block-34",
+        "cloud"
+      ],
+      "graph": [
+        "block-34",
+        "change-44",
+        "cloud",
+        "site-8",
+        "dst"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "retired-49",
+        "retired-50",
+        "block-34",
+        "block-33",
+        "archived-lab"
+      ],
+      "vector_recall_at_5": 0.5,
+      "vector_missing": [
+        "cloud"
+      ],
+      "hybrid": [
+        "block-34",
+        "cloud",
+        "site-8",
+        "block-33",
+        "dst"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "graph",
+      "label": "Azure West",
+      "direct": [
+        "block-34",
+        "cloud",
+        "site-8"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which site contains 192.168.10.100?",
+      "gold": [
+        "block-26",
+        "site-1"
+      ],
+      "graph": [
+        "block-26",
+        "change-34",
+        "block-25",
+        "site-1",
+        "block-17"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "block-26",
+        "block-19",
+        "block-25",
+        "block-5",
+        "block-4"
+      ],
+      "vector_recall_at_5": 0.5,
+      "vector_missing": [
+        "site-1"
+      ],
+      "hybrid": [
+        "block-26",
+        "site-1",
+        "block-25",
+        "block-19",
+        "block-5"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "graph",
+      "label": "Network lab",
+      "direct": [
+        "block-26",
+        "site-1"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which subnet contains 172.20.5.51?",
+      "gold": [
+        "block-17"
+      ],
+      "graph": [
+        "block-17",
+        "change-25",
+        "root",
+        "site-1",
+        "vlan-block-17"
+      ],
+      "graph_recall_at_5": 1.0,
+      "graph_missing": [],
+      "vector": [
+        "root",
+        "src",
+        "block-17",
+        "gw-src",
+        "block-19"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "block-17",
+        "site-1",
+        "root",
+        "src",
+        "gw-src"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "tie",
+      "label": "Printer",
+      "direct": [
+        "block-17",
+        "site-1"
+      ],
+      "context_missing": []
+    },
+    {
+      "question": "Which previous incident affected voice registration?",
+      "gold": [
+        "inc-voice"
+      ],
+      "graph": [
+        "type-87bf2bc08589f0bd",
+        "vlan-block-22",
+        "vlan-block-24",
+        "vlan-block-18",
+        "block-18"
+      ],
+      "graph_recall_at_5": 0.0,
+      "graph_missing": [
+        "inc-voice"
+      ],
+      "vector": [
+        "voice-guide",
+        "inc-voice",
+        "inc-billing",
+        "type-87bf2bc08589f0bd",
+        "archived-lab"
+      ],
+      "vector_recall_at_5": 1.0,
+      "vector_missing": [],
+      "hybrid": [
+        "inc-voice",
+        "block-24",
+        "type-87bf2bc08589f0bd",
+        "voice-guide",
+        "vlan-block-22"
+      ],
+      "hybrid_recall_at_5": 1.0,
+      "hybrid_missing": [],
+      "winner": "vector",
+      "label": "Voice incident",
+      "direct": [
+        "inc-voice",
+        "block-24"
+      ],
+      "context_missing": []
+    }
+  ]
+}

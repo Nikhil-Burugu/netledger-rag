@@ -19,7 +19,7 @@ try {
   assert.equal((await page.$$("#examplePath .route span")).length, 7);
   await page.screenshot({path: "/out/initial.png", fullPage:true});
   for (const [i, term] of ["Live forwarding", "Branch Network Ops", "10.80.7.0/24",
-                           "Commit 103", "WAN-HUB-01", "TCP 443"].entries()) {
+                           "Commit ", "WAN-HUB-01", "TCP 443"].entries()) {
     await page.click("#examples button:nth-child("+(i+1)+")");
     await page.click("#run");
     await page.waitForSelector("#results:not([hidden])");

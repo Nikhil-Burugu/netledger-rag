@@ -5,7 +5,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from netrag.config import SetupError, hosted
-from netrag.runtime import Runtime
+from netrag.runtime import runtime
 
 
 def verify_trace(client, trace_id):
@@ -32,7 +32,7 @@ def verify_trace(client, trace_id):
 def main():
     if not hosted():
         raise SystemExit("Select the cloud profile explicitly.")
-    rt = Runtime()
+    rt = runtime()
     try:
         question = "Who owns 172.20.4.37 and which site contains it?"
         if rt.trace:

@@ -125,7 +125,7 @@ class Snapshot:
                 facts.append("No retired allocation is recorded for this address.")
             return finish(abstain=not retired)
         if not addresses and any(w in q for w in ("incident", "outage", "previously", "past failure")):
-            terms = set(re.findall(r"\w+", q)) - {"the","was","have","we","a","an","for","did","previously","incident","outage","before","is","any","issues","previous","past","failure","with","what","to"}
+            terms = set(re.findall(r"\w+", q)) - {"the","was","have","we","a","an","for","did","previously","incident","outage","before","is","any","issues","previous","past","failure","with","what","to","which","affected","connectivity","experienced","did","related"}
             for n in self.nodes.values():
                 if n["kind"] == "Incident" and (not terms or terms & set(re.findall(r"\w+", n["text"].lower()))):
                     add(n, *self.related(n["id"], "AFFECTED"))
@@ -158,6 +158,8 @@ class Snapshot:
                         continue
                     owners = self.related(b["id"], "OWNED_BY")
                     places = self.related(b["id"], "IN_SITE")
+                    if "branch offices" in q and not any(p["name"].lower().startswith("branch ") for p in places):
+                        continue
                     if teams and not teams.intersection(o["id"] for o in owners):
                         continue
                     if sites and not sites.intersection(s["id"] for s in places):
@@ -239,7 +241,7 @@ class Snapshot:
             if addresses:
                 observations = [n for n in observations if any(
                     contains(n["cidr"], ip) for ip in addresses)]
-            if any(w in q for w in ("discrepanc", "drift", "unplanned", "mismatch")):
+            if any(w in q for w in ("discrepanc", "drift", "unplanned", "mismatch", "missing from")):
                 observations = [n for n in observations if n in differences]
             for obs in observations:
                 add(obs)

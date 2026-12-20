@@ -27,6 +27,11 @@ func TestIntelligenceBoundary(t *testing.T) {
 		want               int
 	}{
 		{"GET", "health", "", 200},
+		{"GET", "graph", "", 200},
+		{"GET", "scenarios", "", 200},
+		{"GET", "sync", "", 200},
+		{"POST", "sync/rebuild", "", 415},
+		{"POST", "sync/delete", "", 404},
 		{"POST", "inspect", "{\"question\":\"demo\",\"extra\":\"private\"}", 200},
 		{"POST", "investigate", "{\"question\":\"demo\"}", 200},
 		{"POST", "investigate", "{}", 400},
